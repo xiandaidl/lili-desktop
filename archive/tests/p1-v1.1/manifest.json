@@ -1,0 +1,420 @@
+{
+  "contract_version": "1.1",
+  "generated_at": "2026-12-23T13:30:00+08:00",
+  "baseline_replay_order": [
+    {
+      "step": 1,
+      "file": "01_snapshot_page1.json",
+      "expected_cumulative_counts": {
+        "cards": 2,
+        "messages": 3,
+        "todos": 1,
+        "reply_logs": 1,
+        "category_corrections": 0,
+        "audit_logs": 3,
+        "distinct_attachments": 2,
+        "cards_by_status": {
+          "pending": 0,
+          "ignored": 1,
+          "todo": 0,
+          "replied": 1
+        }
+      }
+    },
+    {
+      "step": 2,
+      "file": "02_snapshot_page2.json",
+      "expected_cumulative_counts": {
+        "cards": 4,
+        "messages": 5,
+        "todos": 1,
+        "reply_logs": 1,
+        "category_corrections": 0,
+        "audit_logs": 3,
+        "distinct_attachments": 3,
+        "cards_by_status": {
+          "pending": 1,
+          "ignored": 2,
+          "todo": 0,
+          "replied": 1
+        }
+      }
+    },
+    {
+      "step": 3,
+      "file": "03_delta_baseline_seq11_14.json",
+      "expected_cumulative_counts": {
+        "cards": 5,
+        "messages": 7,
+        "todos": 1,
+        "reply_logs": 2,
+        "category_corrections": 1,
+        "audit_logs": 3,
+        "distinct_attachments": 4,
+        "cards_by_status": {
+          "pending": 1,
+          "ignored": 3,
+          "todo": 0,
+          "replied": 1
+        }
+      }
+    }
+  ],
+  "extended_replay_order": [
+    {
+      "step": 4,
+      "file": "04a_delta_extended_page1_seq15_18.json",
+      "expected_cumulative_counts": {
+        "cards": 5,
+        "messages": 7,
+        "todos": 2,
+        "reply_logs": 2,
+        "category_corrections": 1,
+        "audit_logs": 4,
+        "distinct_attachments": 4,
+        "cards_by_status": {
+          "pending": 0,
+          "ignored": 3,
+          "todo": 1,
+          "replied": 1
+        }
+      }
+    },
+    {
+      "step": 5,
+      "file": "04b_delta_extended_page2_seq19_22.json",
+      "expected_cumulative_counts": {
+        "cards": 5,
+        "messages": 7,
+        "todos": 2,
+        "reply_logs": 3,
+        "category_corrections": 1,
+        "audit_logs": 5,
+        "distinct_attachments": 4,
+        "cards_by_status": {
+          "pending": 0,
+          "ignored": 5,
+          "todo": 0,
+          "replied": 0
+        }
+      }
+    },
+    {
+      "step": 6,
+      "file": "05_delta_empty_page.json",
+      "expected_cumulative_counts": {
+        "cards": 5,
+        "messages": 7,
+        "todos": 2,
+        "reply_logs": 3,
+        "category_corrections": 1,
+        "audit_logs": 5,
+        "distinct_attachments": 4,
+        "cards_by_status": {
+          "pending": 0,
+          "ignored": 5,
+          "todo": 0,
+          "replied": 0
+        }
+      }
+    }
+  ],
+  "edge_and_planned_files": [
+    {
+      "file": "06_concurrent_snapshot_and_delta.json",
+      "stage": "P1_IMPLEMENTED"
+    },
+    {
+      "file": "07_cursor_errors_and_db_recovery.json",
+      "stage": "P1_IMPLEMENTED"
+    },
+    {
+      "file": "08_auth_and_scope_errors.json",
+      "stage": "P1_IMPLEMENTED_EXCEPT_GOOGLE_503"
+    },
+    {
+      "file": "09_p2_attachments_preview.json",
+      "stage": "P2-B_PLANNED"
+    },
+    {
+      "file": "10_p2_google_tasks_preview.json",
+      "stage": "P2-A_PLANNED"
+    }
+  ],
+  "expected_cards_after_baseline": {
+    "1001": {
+      "id": 1001,
+      "conversation_id": "cidEXAMPLE_GRP_01",
+      "conversation_title": "示例教务组群",
+      "conversation_type": "group",
+      "org_name": "示例组织A",
+      "profile_id": "dingEXAMPLE_A:USER_SELF",
+      "primary_sender": "陈晨",
+      "senders": [
+        "陈晨",
+        "周明"
+      ],
+      "title": "确认下周教学检查表",
+      "summary": "陈晨与周明确认下周三前提交教学检查汇总表。",
+      "category_code": "todo_request",
+      "is_urgent": false,
+      "draft_reply": "收到，我核对后下周二前回复确认。",
+      "triage_mode": "llm",
+      "status": "replied",
+      "message_count": 2,
+      "first_message_at": "2026-12-23T08:40:00+08:00",
+      "last_message_at": "2026-12-23T08:42:15+08:00",
+      "actioned_at": "2026-12-23T10:03:00+08:00",
+      "actioned_source": "web",
+      "created_at": "2026-12-23T08:50:05+08:00",
+      "updated_at": "2026-12-23T10:03:00+08:00",
+      "change_seq": 11
+    },
+    "1002": {
+      "id": 1002,
+      "conversation_id": "cidEXAMPLE_DM_01",
+      "conversation_title": "陈晨",
+      "conversation_type": "direct",
+      "org_name": "示例组织A",
+      "profile_id": "dingEXAMPLE_A:USER_SELF",
+      "primary_sender": "陈晨",
+      "senders": [
+        "陈晨"
+      ],
+      "title": "陈晨发来参考截图与历史文档",
+      "summary": "私聊发送 1 张截图和 1 个旧版文档（工作台已忽略，仍完整入档）。",
+      "category_code": "file_share",
+      "is_urgent": false,
+      "draft_reply": "",
+      "triage_mode": "llm",
+      "status": "ignored",
+      "message_count": 1,
+      "first_message_at": "2026-12-23T09:15:00+08:00",
+      "last_message_at": "2026-12-23T09:15:00+08:00",
+      "actioned_at": "2026-12-23T09:20:00+08:00",
+      "actioned_source": "web",
+      "created_at": "2026-12-23T09:20:00+08:00",
+      "updated_at": "2026-12-23T09:20:00+08:00",
+      "change_seq": 9
+    },
+    "1003": {
+      "id": 1003,
+      "conversation_id": "cidEXAMPLE_DM_01",
+      "conversation_title": "陈晨",
+      "conversation_type": "direct",
+      "org_name": "示例组织A",
+      "profile_id": "dingEXAMPLE_A:USER_SELF",
+      "primary_sender": "林川",
+      "senders": [
+        "林川"
+      ],
+      "title": "[本人发出] 陈晨（1 条）",
+      "summary": "本人发出：好的，上午我发你。",
+      "category_code": "self_sent",
+      "is_urgent": false,
+      "draft_reply": "",
+      "triage_mode": "self_auto",
+      "status": "ignored",
+      "message_count": 1,
+      "first_message_at": "2026-12-23T09:28:00+08:00",
+      "last_message_at": "2026-12-23T09:28:00+08:00",
+      "actioned_at": "2026-12-23T09:30:00+08:00",
+      "actioned_source": "auto_self_sent",
+      "created_at": "2026-12-23T09:30:00+08:00",
+      "updated_at": "2026-12-23T09:30:00+08:00",
+      "change_seq": 9
+    },
+    "1004": {
+      "id": 1004,
+      "conversation_id": "cidEXAMPLE_GRP_01",
+      "conversation_title": "示例教务组群",
+      "conversation_type": "group",
+      "org_name": "示例组织A",
+      "profile_id": "dingEXAMPLE_A:USER_SELF",
+      "primary_sender": "周明",
+      "senders": [
+        "周明"
+      ],
+      "title": "教务群补发截图与边界表格",
+      "summary": "周明转发了与私聊相同的参考图及一份恰好 20 MiB 的汇总表。",
+      "category_code": "schedule_notice",
+      "is_urgent": false,
+      "draft_reply": "",
+      "triage_mode": "llm",
+      "status": "pending",
+      "message_count": 2,
+      "first_message_at": "2026-12-23T09:45:00+08:00",
+      "last_message_at": "2026-12-23T10:05:00+08:00",
+      "actioned_at": null,
+      "actioned_source": null,
+      "created_at": "2026-12-23T09:50:00+08:00",
+      "updated_at": "2026-12-23T10:12:00+08:00",
+      "change_seq": 13
+    },
+    "1005": {
+      "id": 1005,
+      "conversation_id": "cidEXAMPLE_DM_01",
+      "conversation_title": "陈晨",
+      "conversation_type": "direct",
+      "org_name": "示例组织A",
+      "profile_id": "dingEXAMPLE_A:USER_SELF",
+      "primary_sender": "林川",
+      "senders": [
+        "林川"
+      ],
+      "title": "[本人发出] 陈晨（1 条）",
+      "summary": "本人发出：钉钉狸智能发送 补充一句：封面页也已同步确认。",
+      "category_code": "self_sent",
+      "is_urgent": false,
+      "draft_reply": "",
+      "triage_mode": "self_auto",
+      "status": "ignored",
+      "message_count": 1,
+      "first_message_at": "2026-12-23T10:03:01+08:00",
+      "last_message_at": "2026-12-23T10:03:01+08:00",
+      "actioned_at": "2026-12-23T10:15:00+08:00",
+      "actioned_source": "auto_self_sent",
+      "created_at": "2026-12-23T10:15:00+08:00",
+      "updated_at": "2026-12-23T10:15:00+08:00",
+      "change_seq": 14
+    }
+  },
+  "expected_cards_after_extended": {
+    "1001": {
+      "id": 1001,
+      "conversation_id": "cidEXAMPLE_GRP_01",
+      "conversation_title": "示例教务组群",
+      "conversation_type": "group",
+      "org_name": "示例组织A",
+      "profile_id": "dingEXAMPLE_A:USER_SELF",
+      "primary_sender": "陈晨",
+      "senders": [
+        "陈晨",
+        "周明"
+      ],
+      "title": "确认下周教学检查表",
+      "summary": "陈晨与周明确认下周三前提交教学检查汇总表。",
+      "category_code": "todo_request",
+      "is_urgent": false,
+      "draft_reply": "收到，我核对后下周二前回复确认。",
+      "triage_mode": "llm",
+      "status": "ignored",
+      "message_count": 2,
+      "first_message_at": "2026-12-23T08:40:00+08:00",
+      "last_message_at": "2026-12-23T08:42:15+08:00",
+      "actioned_at": "2026-12-23T10:40:00+08:00",
+      "actioned_source": "web",
+      "created_at": "2026-12-23T08:50:05+08:00",
+      "updated_at": "2026-12-23T10:40:00+08:00",
+      "change_seq": 20
+    },
+    "1002": {
+      "id": 1002,
+      "conversation_id": "cidEXAMPLE_DM_01",
+      "conversation_title": "陈晨",
+      "conversation_type": "direct",
+      "org_name": "示例组织A",
+      "profile_id": "dingEXAMPLE_A:USER_SELF",
+      "primary_sender": "陈晨",
+      "senders": [
+        "陈晨"
+      ],
+      "title": "陈晨发来参考截图与历史文档",
+      "summary": "私聊发送 1 张截图和 1 个旧版文档（工作台已忽略，仍完整入档）。",
+      "category_code": "file_share",
+      "is_urgent": false,
+      "draft_reply": "",
+      "triage_mode": "llm",
+      "status": "ignored",
+      "message_count": 1,
+      "first_message_at": "2026-12-23T09:15:00+08:00",
+      "last_message_at": "2026-12-23T09:15:00+08:00",
+      "actioned_at": "2026-12-23T10:40:00+08:00",
+      "actioned_source": "web",
+      "created_at": "2026-12-23T09:20:00+08:00",
+      "updated_at": "2026-12-23T10:40:00+08:00",
+      "change_seq": 21
+    },
+    "1003": {
+      "id": 1003,
+      "conversation_id": "cidEXAMPLE_DM_01",
+      "conversation_title": "陈晨",
+      "conversation_type": "direct",
+      "org_name": "示例组织A",
+      "profile_id": "dingEXAMPLE_A:USER_SELF",
+      "primary_sender": "林川",
+      "senders": [
+        "林川"
+      ],
+      "title": "[本人发出] 陈晨（1 条）",
+      "summary": "本人发出：好的，上午我发你。",
+      "category_code": "self_sent",
+      "is_urgent": false,
+      "draft_reply": "",
+      "triage_mode": "self_auto",
+      "status": "ignored",
+      "message_count": 1,
+      "first_message_at": "2026-12-23T09:28:00+08:00",
+      "last_message_at": "2026-12-23T09:28:00+08:00",
+      "actioned_at": "2026-12-23T09:30:00+08:00",
+      "actioned_source": "auto_self_sent",
+      "created_at": "2026-12-23T09:30:00+08:00",
+      "updated_at": "2026-12-23T09:30:00+08:00",
+      "change_seq": 9
+    },
+    "1004": {
+      "id": 1004,
+      "conversation_id": "cidEXAMPLE_GRP_01",
+      "conversation_title": "示例教务组群",
+      "conversation_type": "group",
+      "org_name": "示例组织A",
+      "profile_id": "dingEXAMPLE_A:USER_SELF",
+      "primary_sender": "周明",
+      "senders": [
+        "周明"
+      ],
+      "title": "教务群补发截图与边界表格",
+      "summary": "周明转发了与私聊相同的参考图及一份恰好 20 MiB 的汇总表。",
+      "category_code": "schedule_notice",
+      "is_urgent": false,
+      "draft_reply": "",
+      "triage_mode": "llm",
+      "status": "ignored",
+      "message_count": 2,
+      "first_message_at": "2026-12-23T09:45:00+08:00",
+      "last_message_at": "2026-12-23T10:05:00+08:00",
+      "actioned_at": "2026-12-23T10:25:00+08:00",
+      "actioned_source": "desktop_widget",
+      "created_at": "2026-12-23T09:50:00+08:00",
+      "updated_at": "2026-12-23T10:25:00+08:00",
+      "change_seq": 19
+    },
+    "1005": {
+      "id": 1005,
+      "conversation_id": "cidEXAMPLE_DM_01",
+      "conversation_title": "陈晨",
+      "conversation_type": "direct",
+      "org_name": "示例组织A",
+      "profile_id": "dingEXAMPLE_A:USER_SELF",
+      "primary_sender": "林川",
+      "senders": [
+        "林川"
+      ],
+      "title": "[本人发出] 陈晨（1 条）",
+      "summary": "本人发出：钉钉狸智能发送 补充一句：封面页也已同步确认。",
+      "category_code": "self_sent",
+      "is_urgent": false,
+      "draft_reply": "",
+      "triage_mode": "self_auto",
+      "status": "ignored",
+      "message_count": 1,
+      "first_message_at": "2026-12-23T10:03:01+08:00",
+      "last_message_at": "2026-12-23T10:03:01+08:00",
+      "actioned_at": "2026-12-23T10:15:00+08:00",
+      "actioned_source": "auto_self_sent",
+      "created_at": "2026-12-23T10:15:00+08:00",
+      "updated_at": "2026-12-23T10:15:00+08:00",
+      "change_seq": 14
+    }
+  }
+}

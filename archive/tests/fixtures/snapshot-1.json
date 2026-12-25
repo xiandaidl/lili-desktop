@@ -1,0 +1,216 @@
+{
+  "api_version": "1",
+  "mode": "snapshot",
+  "snapshot_seq": 10,
+  "snapshot_at": "2026-12-23T10:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "has_more": true,
+  "next_cursor": "eyJtb2RlIjoic25hcHNob3QiLCJzbmFwc2hvdF9zZXEiOjEwLCJhZnRlcl9jYXJkX2lkIjoxMDAyfQ",
+  "items": [
+    {
+      "card": {
+        "id": 1001,
+        "conversation_id": "cidEXAMPLE_GRP_01",
+        "conversation_title": "示例教务组群",
+        "conversation_type": "group",
+        "org_name": "示例组织A",
+        "profile_id": "dingEXAMPLE_A:USER_SELF",
+        "primary_sender": "陈晨",
+        "senders": [
+          "陈晨",
+          "周明"
+        ],
+        "title": "确认下周教学检查表",
+        "summary": "陈晨与周明确认下周三前提交教学检查汇总表。",
+        "category_code": "todo_request",
+        "is_urgent": false,
+        "draft_reply": "收到，我核对后下周二前回复确认。",
+        "triage_mode": "llm",
+        "status": "replied",
+        "message_count": 2,
+        "first_message_at": "2026-12-23T08:40:00+08:00",
+        "last_message_at": "2026-12-23T08:42:15+08:00",
+        "actioned_at": "2026-12-23T09:10:00+08:00",
+        "actioned_source": "desktop_widget",
+        "created_at": "2026-12-23T08:50:05+08:00",
+        "updated_at": "2026-12-23T09:10:00+08:00",
+        "change_seq": 8
+      },
+      "messages": [
+        {
+          "id": 2001,
+          "message_id": "msg_ex_001",
+          "open_message_id": "msg_ex_001",
+          "card_id": 1001,
+          "conversation_id": "cidEXAMPLE_GRP_01",
+          "conversation_title": "示例教务组群",
+          "single_chat": false,
+          "org_name": "示例组织A",
+          "profile_id": "dingEXAMPLE_A:USER_SELF",
+          "sender": "陈晨",
+          "sender_id": "OPEN_USER_01",
+          "sender_open_dingtalk_id": "OPEN_USER_01",
+          "is_self": false,
+          "origin_kind": "other_user",
+          "create_time": "2026-12-23T08:40:00+08:00",
+          "text_content": "请各组长下周三前确认教学检查表。",
+          "ingested_stamp": "20261223-085000",
+          "created_at": "2026-12-23T08:50:05+08:00",
+          "linked_reply_log_id": null,
+          "attachment_ids": []
+        },
+        {
+          "id": 2002,
+          "message_id": "msg_ex_002",
+          "open_message_id": "msg_ex_002",
+          "card_id": 1001,
+          "conversation_id": "cidEXAMPLE_GRP_01",
+          "conversation_title": "示例教务组群",
+          "single_chat": false,
+          "org_name": "示例组织A",
+          "profile_id": "dingEXAMPLE_A:USER_SELF",
+          "sender": "周明",
+          "sender_id": "OPEN_USER_02",
+          "sender_open_dingtalk_id": "OPEN_USER_02",
+          "is_self": false,
+          "origin_kind": "other_user",
+          "create_time": "2026-12-23T08:42:15+08:00",
+          "text_content": "已补充第三页模板。",
+          "ingested_stamp": "20261223-085000",
+          "created_at": "2026-12-23T08:50:05+08:00",
+          "linked_reply_log_id": null,
+          "attachment_ids": []
+        }
+      ],
+      "todos": [
+        {
+          "id": 501,
+          "card_id": 1001,
+          "sync_key": "card_1001",
+          "title": "确认下周教学检查表",
+          "notes": "来源：示例教务组群\n[sync:card_1001]",
+          "due_at": null,
+          "sync_status": "synced",
+          "google_tasklist_id": "list_work_01",
+          "google_task_id": "gtask_ex_001",
+          "last_error": "",
+          "error_kind": "",
+          "source": "desktop_widget",
+          "created_at": "2026-12-23T09:05:00+08:00",
+          "updated_at": "2026-12-23T09:05:02+08:00"
+        }
+      ],
+      "reply_logs": [
+        {
+          "id": 301,
+          "card_id": 1001,
+          "profile_id": "dingEXAMPLE_A:USER_SELF",
+          "target_type": "dm",
+          "target_ref": "陈晨",
+          "content": "收到，我核对完第一时间发您确认。",
+          "status": "sent",
+          "open_task_id": "biz_ex_card_301",
+          "send_status": "SUCCESS",
+          "error_message": "",
+          "source": "desktop_widget",
+          "actor": "desktop_archive_01",
+          "created_at": "2026-12-23T09:10:00+08:00"
+        }
+      ],
+      "category_corrections": [],
+      "attachments": []
+    },
+    {
+      "card": {
+        "id": 1002,
+        "conversation_id": "cidEXAMPLE_DM_01",
+        "conversation_title": "陈晨",
+        "conversation_type": "direct",
+        "org_name": "示例组织A",
+        "profile_id": "dingEXAMPLE_A:USER_SELF",
+        "primary_sender": "陈晨",
+        "senders": [
+          "陈晨"
+        ],
+        "title": "陈晨发来参考截图与历史文档",
+        "summary": "私聊发送 1 张截图和 1 个旧版文档（工作台已忽略，但仍需归档）。",
+        "category_code": "file_share",
+        "is_urgent": false,
+        "draft_reply": "",
+        "triage_mode": "llm",
+        "status": "ignored",
+        "message_count": 1,
+        "first_message_at": "2026-12-23T09:15:00+08:00",
+        "last_message_at": "2026-12-23T09:15:00+08:00",
+        "actioned_at": "2026-12-23T09:20:00+08:00",
+        "actioned_source": "web",
+        "created_at": "2026-12-23T09:20:00+08:00",
+        "updated_at": "2026-12-23T09:20:00+08:00",
+        "change_seq": 9
+      },
+      "messages": [
+        {
+          "id": 2003,
+          "message_id": "msg_ex_003",
+          "open_message_id": "msg_ex_003",
+          "card_id": 1002,
+          "conversation_id": "cidEXAMPLE_DM_01",
+          "conversation_title": "陈晨",
+          "single_chat": true,
+          "org_name": "示例组织A",
+          "profile_id": "dingEXAMPLE_A:USER_SELF",
+          "sender": "陈晨",
+          "sender_id": "OPEN_USER_01",
+          "sender_open_dingtalk_id": "OPEN_USER_01",
+          "is_self": false,
+          "origin_kind": "other_user",
+          "create_time": "2026-12-23T09:15:00+08:00",
+          "text_content": "[图片消息](mediaId=$MEDIA_EX_001)\n[文件] 历史参考.pdf fileId: FILE_EX_002",
+          "ingested_stamp": "20261223-092000",
+          "created_at": "2026-12-23T09:20:00+08:00",
+          "linked_reply_log_id": null,
+          "attachment_ids": [
+            "att_ex_001",
+            "att_ex_002"
+          ]
+        }
+      ],
+      "todos": [],
+      "reply_logs": [],
+      "category_corrections": [],
+      "attachments": [
+        {
+          "attachment_id": "att_ex_001",
+          "source_type": "media_id",
+          "source_ref": "$MEDIA_EX_001",
+          "file_name": "image_ex_001.png",
+          "mime_type": "image/png",
+          "size_bytes": 412345,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "relay_status": "ready",
+          "skip_reason": null,
+          "expires_at": "2026-12-30T09:20:00+08:00",
+          "ref_message_ids": [
+            "msg_ex_003",
+            "msg_ex_005"
+          ]
+        },
+        {
+          "attachment_id": "att_ex_002",
+          "source_type": "drive_file_id",
+          "source_ref": "FILE_EX_002",
+          "file_name": "历史参考.pdf",
+          "mime_type": "application/pdf",
+          "size_bytes": 1543210,
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "relay_status": "expired",
+          "skip_reason": null,
+          "expires_at": "2026-12-22T09:20:00+08:00",
+          "ref_message_ids": [
+            "msg_ex_003"
+          ]
+        }
+      ]
+    }
+  ]
+}

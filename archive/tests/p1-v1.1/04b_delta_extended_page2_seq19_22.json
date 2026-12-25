@@ -1,0 +1,123 @@
+{
+  "api_version": "1",
+  "mode": "delta",
+  "epoch_id": "ep_demo_0001",
+  "after_cursor": "ep_demo_0001:18",
+  "after_seq": 18,
+  "server_max_seq": 22,
+  "server_time": "2026-12-23T10:45:01+08:00",
+  "has_more": false,
+  "next_seq": 22,
+  "next_cursor": "ep_demo_0001:22",
+  "events": [
+    {
+      "seq": 19,
+      "epoch_id": "ep_demo_0001",
+      "event_type": "reply_log.created",
+      "entity_type": "reply_log",
+      "entity_id": 303,
+      "card_id": 1004,
+      "occurred_at": "2026-12-23T10:35:00+08:00",
+      "payload": {
+        "reply_log": {
+          "id": 303,
+          "card_id": 1004,
+          "profile_id": "dingEXAMPLE_A:USER_SELF",
+          "target_type": "group",
+          "target_ref": "cidEXAMPLE_GRP_01",
+          "content": "表格我已核对，明天上午统一反馈。",
+          "status": "failed",
+          "open_task_id": "",
+          "send_status": "FAILED",
+          "error_message": "A2UI 卡片发送失败: 上游超时",
+          "source": "web",
+          "actor": "web_owner_demo",
+          "created_at": "2026-12-23T10:35:00+08:00"
+        },
+        "card_patch": {
+          "id": 1004,
+          "status": "ignored",
+          "updated_at": "2026-12-23T10:25:00+08:00",
+          "change_seq": 19
+        }
+      }
+    },
+    {
+      "seq": 20,
+      "epoch_id": "ep_demo_0001",
+      "event_type": "card.status_changed",
+      "entity_type": "card",
+      "entity_id": 1001,
+      "card_id": 1001,
+      "occurred_at": "2026-12-23T10:40:00+08:00",
+      "payload": {
+        "prev_status": "replied",
+        "new_status": "ignored",
+        "reason": "批量归档清理",
+        "batch": true,
+        "card_patch": {
+          "id": 1001,
+          "status": "ignored",
+          "actioned_at": "2026-12-23T10:40:00+08:00",
+          "actioned_source": "web",
+          "updated_at": "2026-12-23T10:40:00+08:00",
+          "change_seq": 20
+        }
+      }
+    },
+    {
+      "seq": 21,
+      "epoch_id": "ep_demo_0001",
+      "event_type": "card.status_changed",
+      "entity_type": "card",
+      "entity_id": 1002,
+      "card_id": 1002,
+      "occurred_at": "2026-12-23T10:40:00+08:00",
+      "payload": {
+        "prev_status": "todo",
+        "new_status": "ignored",
+        "reason": "批量归档清理",
+        "batch": true,
+        "card_patch": {
+          "id": 1002,
+          "status": "ignored",
+          "actioned_at": "2026-12-23T10:40:00+08:00",
+          "actioned_source": "web",
+          "updated_at": "2026-12-23T10:40:00+08:00",
+          "change_seq": 21
+        }
+      }
+    },
+    {
+      "seq": 22,
+      "epoch_id": "ep_demo_0001",
+      "event_type": "audit.recorded",
+      "entity_type": "audit_log",
+      "entity_id": 905,
+      "card_id": null,
+      "occurred_at": "2026-12-23T10:40:00+08:00",
+      "payload": {
+        "audit_log": {
+          "id": 905,
+          "action": "batch_ignore",
+          "target_type": "card_batch",
+          "target_id": "custom",
+          "source": "web",
+          "actor": "web_owner_demo",
+          "auth_type": "session",
+          "idempotency_key": "idem-ex-batch-01",
+          "details": {
+            "category_code": null,
+            "affected_count": 2,
+            "affected_ids": [
+              1001,
+              1002
+            ],
+            "reason": "批量归档清理"
+          },
+          "created_at": "2026-12-23T10:40:00+08:00"
+        }
+      }
+    }
+  ]
+}

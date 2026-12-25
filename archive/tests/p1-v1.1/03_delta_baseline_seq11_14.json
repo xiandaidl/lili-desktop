@@ -1,0 +1,208 @@
+{
+  "api_version": "1",
+  "mode": "delta",
+  "epoch_id": "ep_demo_0001",
+  "after_cursor": "ep_demo_0001:10",
+  "after_seq": 10,
+  "server_max_seq": 14,
+  "server_time": "2026-12-23T10:20:00+08:00",
+  "has_more": false,
+  "next_seq": 14,
+  "next_cursor": "ep_demo_0001:14",
+  "events": [
+    {
+      "seq": 11,
+      "epoch_id": "ep_demo_0001",
+      "event_type": "reply_log.created",
+      "entity_type": "reply_log",
+      "entity_id": 302,
+      "card_id": 1001,
+      "occurred_at": "2026-12-23T10:03:00+08:00",
+      "payload": {
+        "reply_log": {
+          "id": 302,
+          "card_id": 1001,
+          "profile_id": "dingEXAMPLE_A:USER_SELF",
+          "target_type": "dm",
+          "target_ref": "陈晨",
+          "content": "补充一句：封面页也已同步确认。",
+          "status": "sent",
+          "open_task_id": "biz_ex_card_302",
+          "send_status": "SUCCESS",
+          "error_message": "",
+          "source": "web",
+          "actor": "web_owner_demo",
+          "created_at": "2026-12-23T10:03:00+08:00"
+        },
+        "card_patch": {
+          "id": 1001,
+          "status": "replied",
+          "actioned_at": "2026-12-23T10:03:00+08:00",
+          "actioned_source": "web",
+          "updated_at": "2026-12-23T10:03:00+08:00",
+          "change_seq": 11
+        }
+      }
+    },
+    {
+      "seq": 12,
+      "epoch_id": "ep_demo_0001",
+      "event_type": "message.created",
+      "entity_type": "raw_message",
+      "entity_id": 2006,
+      "card_id": 1004,
+      "occurred_at": "2026-12-23T10:08:00+08:00",
+      "payload": {
+        "message": {
+          "id": 2006,
+          "message_id": "msg_ex_006",
+          "open_message_id": "msg_ex_006",
+          "card_id": 1004,
+          "conversation_id": "cidEXAMPLE_GRP_01",
+          "conversation_title": "示例教务组群",
+          "single_chat": false,
+          "org_name": "示例组织A",
+          "profile_id": "dingEXAMPLE_A:USER_SELF",
+          "sender": "周明",
+          "sender_id": "OPEN_USER_02",
+          "sender_open_dingtalk_id": "OPEN_USER_02",
+          "send_type": "user",
+          "is_self": false,
+          "origin_kind": "other_user",
+          "create_time": "2026-12-23T10:05:00+08:00",
+          "text_content": "[文件] 宣讲录音.mp3 fileId: FILE_EX_003",
+          "ingested_stamp": "20261223-100800",
+          "created_at": "2026-12-23T10:08:00+08:00",
+          "linked_reply_log_id": null,
+          "attachment_ids": [
+            "att_ex_003"
+          ],
+          "attachment_refs": [
+            {
+              "source_type": "drive_file_id",
+              "source_ref": "FILE_EX_003",
+              "file_name": "宣讲录音.mp3"
+            }
+          ]
+        },
+        "attachments": [
+          {
+            "attachment_id": "att_ex_003",
+            "source_type": "drive_file_id",
+            "source_ref": "FILE_EX_003",
+            "file_name": "宣讲录音.mp3",
+            "mime_type": "audio/mpeg",
+            "size_bytes": 3210000,
+            "sha256": null,
+            "relay_status": "skipped",
+            "skip_reason": "audio_video_excluded",
+            "expires_at": null,
+            "ref_message_ids": [
+              "msg_ex_006"
+            ]
+          }
+        ],
+        "card_patch": {
+          "id": 1004,
+          "message_count": 2,
+          "first_message_at": "2026-12-23T09:45:00+08:00",
+          "last_message_at": "2026-12-23T10:05:00+08:00",
+          "updated_at": "2026-12-23T10:08:00+08:00",
+          "change_seq": 12
+        }
+      }
+    },
+    {
+      "seq": 13,
+      "epoch_id": "ep_demo_0001",
+      "event_type": "category_correction.created",
+      "entity_type": "category_correction",
+      "entity_id": 701,
+      "card_id": 1004,
+      "occurred_at": "2026-12-23T10:12:00+08:00",
+      "payload": {
+        "correction": {
+          "id": 701,
+          "card_id": 1004,
+          "old_category": "chitchat_other",
+          "new_category": "schedule_notice",
+          "reason": "属于教务排期资料",
+          "source": "web",
+          "actor": "web_owner_demo",
+          "created_at": "2026-12-23T10:12:00+08:00"
+        },
+        "card_patch": {
+          "id": 1004,
+          "category_code": "schedule_notice",
+          "is_urgent": false,
+          "updated_at": "2026-12-23T10:12:00+08:00",
+          "change_seq": 13
+        }
+      }
+    },
+    {
+      "seq": 14,
+      "epoch_id": "ep_demo_0001",
+      "event_type": "card.upserted",
+      "entity_type": "card",
+      "entity_id": 1005,
+      "card_id": 1005,
+      "occurred_at": "2026-12-23T10:15:00+08:00",
+      "payload": {
+        "card_patch": {
+          "id": 1005,
+          "conversation_id": "cidEXAMPLE_DM_01",
+          "conversation_title": "陈晨",
+          "conversation_type": "direct",
+          "org_name": "示例组织A",
+          "profile_id": "dingEXAMPLE_A:USER_SELF",
+          "primary_sender": "林川",
+          "senders": [
+            "林川"
+          ],
+          "title": "[本人发出] 陈晨（1 条）",
+          "summary": "本人发出：钉钉狸智能发送 补充一句：封面页也已同步确认。",
+          "category_code": "self_sent",
+          "is_urgent": false,
+          "draft_reply": "",
+          "triage_mode": "self_auto",
+          "status": "ignored",
+          "message_count": 1,
+          "first_message_at": "2026-12-23T10:03:01+08:00",
+          "last_message_at": "2026-12-23T10:03:01+08:00",
+          "actioned_at": "2026-12-23T10:15:00+08:00",
+          "actioned_source": "auto_self_sent",
+          "created_at": "2026-12-23T10:15:00+08:00",
+          "updated_at": "2026-12-23T10:15:00+08:00",
+          "change_seq": 14
+        },
+        "messages": [
+          {
+            "id": 2007,
+            "message_id": "msg_ex_007",
+            "open_message_id": "msg_ex_007",
+            "card_id": 1005,
+            "conversation_id": "cidEXAMPLE_DM_01",
+            "conversation_title": "陈晨",
+            "single_chat": true,
+            "org_name": "示例组织A",
+            "profile_id": "dingEXAMPLE_A:USER_SELF",
+            "sender": "林川",
+            "sender_id": "OPEN_SELF_01",
+            "sender_open_dingtalk_id": "OPEN_SELF_01",
+            "send_type": "user",
+            "is_self": true,
+            "origin_kind": "self_refetched_card_unlinked",
+            "create_time": "2026-12-23T10:03:01+08:00",
+            "text_content": "钉钉狸智能发送\n补充一句：封面页也已同步确认。",
+            "ingested_stamp": "20261223-101500",
+            "created_at": "2026-12-23T10:15:00+08:00",
+            "linked_reply_log_id": null,
+            "attachment_ids": [],
+            "attachment_refs": []
+          }
+        ]
+      }
+    }
+  ]
+}

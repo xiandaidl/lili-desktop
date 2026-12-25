@@ -1,0 +1,108 @@
+{
+  "stage": "P2-A_PLANNED_NOT_IMPLEMENTED_IN_P1",
+  "api_version": "1",
+  "lists": [
+    {
+      "tasklist_id": "list_work_01",
+      "title": "工作默认清单",
+      "is_default": true,
+      "open_count": 2,
+      "open_count_known": true
+    },
+    {
+      "tasklist_id": "list_personal_02",
+      "title": "个人事务",
+      "is_default": false,
+      "open_count": 1,
+      "open_count_known": true
+    }
+  ],
+  "selected_tasklist_ids": [
+    "list_work_01",
+    "list_personal_02"
+  ],
+  "sync_ok": true,
+  "open_count_total": 3,
+  "open_count_known": true,
+  "has_more": false,
+  "next_page_token": null,
+  "synced_at": "2026-12-23T10:18:00+08:00",
+  "items": [
+    {
+      "tasklist_id": "list_work_01",
+      "google_task_id": "gtask_ex_001",
+      "origin": "workbench_card",
+      "card_id": 1001,
+      "workbench_todo_id": 501,
+      "operation_id": "op_ex_501",
+      "title": "确认下周教学检查表",
+      "notes": "来源：示例教务组群\n[sync:card_1001]",
+      "due_at": "2026-12-25T00:00:00Z",
+      "server_accepted": true,
+      "google_synced": true,
+      "task_status": "completed",
+      "is_deleted": false,
+      "updated_at": "2026-12-23T10:16:40+08:00",
+      "completed_at": "2026-12-23T10:16:40+08:00",
+      "etag": "\"etag-ex-001\"",
+      "change_source_hint": "external_google_client"
+    },
+    {
+      "tasklist_id": "list_work_01",
+      "google_task_id": "gtask_ex_mobile_01",
+      "origin": "external_google",
+      "card_id": null,
+      "workbench_todo_id": null,
+      "operation_id": null,
+      "title": "手机端新建：周四前报送实训耗材",
+      "notes": "",
+      "due_at": "2026-12-24T00:00:00Z",
+      "server_accepted": true,
+      "google_synced": true,
+      "task_status": "needsAction",
+      "is_deleted": false,
+      "updated_at": "2026-12-23T09:55:00+08:00",
+      "completed_at": null,
+      "etag": "\"etag-ex-002\"",
+      "change_source_hint": "external_google_client"
+    },
+    {
+      "tasklist_id": "list_work_01",
+      "google_task_id": "gtask_ex_desktop_01",
+      "origin": "desktop_standalone",
+      "card_id": null,
+      "workbench_todo_id": 503,
+      "operation_id": "op_ex_503",
+      "title": "整理桌面工作日记模板",
+      "notes": "[op:op_ex_503]",
+      "due_at": null,
+      "server_accepted": true,
+      "google_synced": true,
+      "task_status": "needsAction",
+      "is_deleted": false,
+      "updated_at": "2026-12-23T10:02:10+08:00",
+      "completed_at": null,
+      "etag": "\"etag-ex-003\"",
+      "change_source_hint": "desktop_client"
+    },
+    {
+      "tasklist_id": "list_personal_02",
+      "google_task_id": "gtask_ex_personal_01",
+      "origin": "external_google",
+      "card_id": null,
+      "workbench_todo_id": null,
+      "operation_id": null,
+      "title": "预约体检复查",
+      "notes": "",
+      "due_at": "2026-12-28T00:00:00Z",
+      "server_accepted": true,
+      "google_synced": true,
+      "task_status": "needsAction",
+      "is_deleted": false,
+      "updated_at": "2026-12-22T20:10:00+08:00",
+      "completed_at": null,
+      "etag": "\"etag-ex-004\"",
+      "change_source_hint": "external_google_client"
+    }
+  ]
+}

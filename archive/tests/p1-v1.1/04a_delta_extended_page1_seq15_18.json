@@ -1,0 +1,140 @@
+{
+  "api_version": "1",
+  "mode": "delta",
+  "epoch_id": "ep_demo_0001",
+  "after_cursor": "ep_demo_0001:14",
+  "after_seq": 14,
+  "server_max_seq": 22,
+  "server_time": "2026-12-23T10:45:00+08:00",
+  "has_more": true,
+  "next_seq": 18,
+  "next_cursor": "ep_demo_0001:18",
+  "events": [
+    {
+      "seq": 15,
+      "epoch_id": "ep_demo_0001",
+      "event_type": "card.status_changed",
+      "entity_type": "card",
+      "entity_id": 1004,
+      "card_id": 1004,
+      "occurred_at": "2026-12-23T10:25:00+08:00",
+      "payload": {
+        "prev_status": "pending",
+        "new_status": "ignored",
+        "reason": "仅状态变化测试",
+        "card_patch": {
+          "id": 1004,
+          "status": "ignored",
+          "actioned_at": "2026-12-23T10:25:00+08:00",
+          "actioned_source": "desktop_widget",
+          "updated_at": "2026-12-23T10:25:00+08:00",
+          "change_seq": 15
+        }
+      }
+    },
+    {
+      "seq": 16,
+      "epoch_id": "ep_demo_0001",
+      "event_type": "audit.recorded",
+      "entity_type": "audit_log",
+      "entity_id": 904,
+      "card_id": 1004,
+      "occurred_at": "2026-12-23T10:25:00+08:00",
+      "payload": {
+        "audit_log": {
+          "id": 904,
+          "action": "ignore_card",
+          "target_type": "card",
+          "target_id": "1004",
+          "source": "desktop_widget",
+          "actor": "desktop_interactive_01",
+          "auth_type": "bearer",
+          "idempotency_key": "idem-ex-ignore-1004",
+          "details": {
+            "reason": "仅状态变化测试",
+            "prev_status": "pending"
+          },
+          "created_at": "2026-12-23T10:25:00+08:00"
+        }
+      }
+    },
+    {
+      "seq": 17,
+      "epoch_id": "ep_demo_0001",
+      "event_type": "todo.upserted",
+      "entity_type": "todo",
+      "entity_id": 502,
+      "card_id": 1002,
+      "occurred_at": "2026-12-23T10:30:00+08:00",
+      "payload": {
+        "reason": "retry_scheduled_or_failed",
+        "todo": {
+          "id": 502,
+          "card_id": 1002,
+          "sync_key": "card_1002",
+          "title": "核对历史参考文档版本",
+          "notes": "来源：陈晨（示例组织A）\n[sync:card_1002]",
+          "due_at": null,
+          "sync_status": "retry_wait",
+          "attempt_count": 3,
+          "hourly_attempt_count": 1,
+          "next_retry_at": "2026-12-23T11:30:12+08:00",
+          "last_attempt_at": "2026-12-23T10:30:00+08:00",
+          "google_tasklist_id": "",
+          "google_task_id": "",
+          "last_error": "Google Tasks 代理/网络异常: ReadTimeout",
+          "error_kind": "transient",
+          "source": "desktop_widget",
+          "created_at": "2026-12-23T10:29:30+08:00",
+          "updated_at": "2026-12-23T10:30:00+08:00"
+        },
+        "card_patch": {
+          "id": 1002,
+          "status": "todo",
+          "actioned_at": "2026-12-23T10:29:30+08:00",
+          "actioned_source": "desktop_widget",
+          "updated_at": "2026-12-23T10:30:00+08:00",
+          "change_seq": 17
+        }
+      }
+    },
+    {
+      "seq": 18,
+      "epoch_id": "ep_demo_0001",
+      "event_type": "todo.upserted",
+      "entity_type": "todo",
+      "entity_id": 502,
+      "card_id": 1002,
+      "occurred_at": "2026-12-23T10:32:00+08:00",
+      "payload": {
+        "reason": "synced",
+        "todo": {
+          "id": 502,
+          "card_id": 1002,
+          "sync_key": "card_1002",
+          "title": "核对历史参考文档版本",
+          "notes": "来源：陈晨（示例组织A）\n[sync:card_1002]",
+          "due_at": null,
+          "sync_status": "synced",
+          "attempt_count": 1,
+          "hourly_attempt_count": 0,
+          "next_retry_at": null,
+          "last_attempt_at": "2026-12-23T10:32:00+08:00",
+          "google_tasklist_id": "list_work_01",
+          "google_task_id": "gtask_ex_502",
+          "last_error": "",
+          "error_kind": "",
+          "source": "desktop_widget",
+          "created_at": "2026-12-23T10:29:30+08:00",
+          "updated_at": "2026-12-23T10:32:00+08:00"
+        },
+        "card_patch": {
+          "id": 1002,
+          "status": "todo",
+          "updated_at": "2026-12-23T10:32:00+08:00",
+          "change_seq": 18
+        }
+      }
+    }
+  ]
+}

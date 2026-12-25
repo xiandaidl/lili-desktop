@@ -1,0 +1,13 @@
+{
+  "api_version": "1",
+  "mode": "delta",
+  "epoch_id": "ep_demo_0001",
+  "after_cursor": "ep_demo_0001:22",
+  "after_seq": 22,
+  "server_max_seq": 22,
+  "server_time": "2026-12-23T10:46:00+08:00",
+  "has_more": false,
+  "next_seq": 22,
+  "next_cursor": "ep_demo_0001:22",
+  "events": []
+}

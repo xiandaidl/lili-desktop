@@ -1,0 +1,24 @@
+{
+  "scenario": "concurrent_snapshot_paging_and_expiry",
+  "description": "翻页期间(01 -> 02之间)服务端对 card 1004 写入了 seq=12 新消息与 seq=13 分类纠偏；第2页仍严格返回 snapshot_seq=10 冻结态，随后由 resume_delta_cursor 补齐。",
+  "step_1_snapshot_page1_ref": "01_snapshot_page1.json",
+  "step_2_concurrent_server_writes_seq": [
+    11,
+    12,
+    13,
+    14
+  ],
+  "step_3_snapshot_page2_frozen_ref": "02_snapshot_page2.json",
+  "step_4_resume_delta_ref": "03_delta_baseline_seq11_14.json",
+  "snapshot_expired_error_http_410": {
+    "api_version": "1",
+    "error": {
+      "code": "SNAPSHOT_EXPIRED",
+      "message": "快照已过期，请重新发起全量快照",
+      "retryable": false,
+      "retry_after_seconds": null
+    },
+    "current_epoch_id": "ep_demo_0001",
+    "rebuild_required": true
+  }
+}

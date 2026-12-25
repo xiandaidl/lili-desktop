@@ -1,0 +1,196 @@
+{
+  "api_version": "1",
+  "mode": "snapshot",
+  "snapshot_id": "snap_demo_0001",
+  "epoch_id": "ep_demo_0001",
+  "snapshot_seq": 10,
+  "snapshot_at": "2026-12-23T10:00:00+08:00",
+  "expires_at": "2026-12-23T12:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "has_more": false,
+  "next_cursor": null,
+  "resume_delta_cursor": "ep_demo_0001:10",
+  "snapshot_counts": {
+    "cards": 4,
+    "messages": 5,
+    "todos": 1,
+    "reply_logs": 1,
+    "category_corrections": 0,
+    "audit_logs": 3,
+    "distinct_attachments": 3,
+    "cards_by_status": {
+      "pending": 1,
+      "ignored": 2,
+      "todo": 0,
+      "replied": 1
+    }
+  },
+  "items": [
+    {
+      "card": {
+        "id": 1003,
+        "conversation_id": "cidEXAMPLE_DM_01",
+        "conversation_title": "陈晨",
+        "conversation_type": "direct",
+        "org_name": "示例组织A",
+        "profile_id": "dingEXAMPLE_A:USER_SELF",
+        "primary_sender": "林川",
+        "senders": [
+          "林川"
+        ],
+        "title": "[本人发出] 陈晨（1 条）",
+        "summary": "本人发出：好的，上午我发你。",
+        "category_code": "self_sent",
+        "is_urgent": false,
+        "draft_reply": "",
+        "triage_mode": "self_auto",
+        "status": "ignored",
+        "message_count": 1,
+        "first_message_at": "2026-12-23T09:28:00+08:00",
+        "last_message_at": "2026-12-23T09:28:00+08:00",
+        "actioned_at": "2026-12-23T09:30:00+08:00",
+        "actioned_source": "auto_self_sent",
+        "created_at": "2026-12-23T09:30:00+08:00",
+        "updated_at": "2026-12-23T09:30:00+08:00",
+        "change_seq": 9
+      },
+      "messages": [
+        {
+          "id": 2004,
+          "message_id": "msg_ex_004",
+          "open_message_id": "msg_ex_004",
+          "card_id": 1003,
+          "conversation_id": "cidEXAMPLE_DM_01",
+          "conversation_title": "陈晨",
+          "single_chat": true,
+          "org_name": "示例组织A",
+          "profile_id": "dingEXAMPLE_A:USER_SELF",
+          "sender": "林川",
+          "sender_id": "OPEN_SELF_01",
+          "sender_open_dingtalk_id": "OPEN_SELF_01",
+          "send_type": "user",
+          "is_self": true,
+          "origin_kind": "self_direct",
+          "create_time": "2026-12-23T09:28:00+08:00",
+          "text_content": "好的，上午我发你。",
+          "ingested_stamp": "20261223-093000",
+          "created_at": "2026-12-23T09:30:00+08:00",
+          "linked_reply_log_id": null,
+          "attachment_ids": [],
+          "attachment_refs": []
+        }
+      ],
+      "todos": [],
+      "reply_logs": [],
+      "category_corrections": [],
+      "audit_logs": [],
+      "attachments": []
+    },
+    {
+      "card": {
+        "id": 1004,
+        "conversation_id": "cidEXAMPLE_GRP_01",
+        "conversation_title": "示例教务组群",
+        "conversation_type": "group",
+        "org_name": "示例组织A",
+        "profile_id": "dingEXAMPLE_A:USER_SELF",
+        "primary_sender": "周明",
+        "senders": [
+          "周明"
+        ],
+        "title": "教务群补发截图与边界表格",
+        "summary": "周明转发了与私聊相同的参考图及一份恰好 20 MiB 的汇总表。",
+        "category_code": "chitchat_other",
+        "is_urgent": false,
+        "draft_reply": "",
+        "triage_mode": "llm",
+        "status": "pending",
+        "message_count": 1,
+        "first_message_at": "2026-12-23T09:45:00+08:00",
+        "last_message_at": "2026-12-23T09:45:00+08:00",
+        "actioned_at": null,
+        "actioned_source": null,
+        "created_at": "2026-12-23T09:50:00+08:00",
+        "updated_at": "2026-12-23T09:50:00+08:00",
+        "change_seq": 10
+      },
+      "messages": [
+        {
+          "id": 2005,
+          "message_id": "msg_ex_005",
+          "open_message_id": "msg_ex_005",
+          "card_id": 1004,
+          "conversation_id": "cidEXAMPLE_GRP_01",
+          "conversation_title": "示例教务组群",
+          "single_chat": false,
+          "org_name": "示例组织A",
+          "profile_id": "dingEXAMPLE_A:USER_SELF",
+          "sender": "周明",
+          "sender_id": "OPEN_USER_02",
+          "sender_open_dingtalk_id": "OPEN_USER_02",
+          "send_type": "user",
+          "is_self": false,
+          "origin_kind": "other_user",
+          "create_time": "2026-12-23T09:45:00+08:00",
+          "text_content": "[图片消息](mediaId=$MEDIA_EX_001)\n[文件] 恰好20M汇总.xlsx fileId: FILE_EX_004",
+          "ingested_stamp": "20261223-095000",
+          "created_at": "2026-12-23T09:50:00+08:00",
+          "linked_reply_log_id": null,
+          "attachment_ids": [
+            "att_ex_001",
+            "att_ex_004"
+          ],
+          "attachment_refs": [
+            {
+              "source_type": "media_id",
+              "source_ref": "$MEDIA_EX_001",
+              "file_name": null
+            },
+            {
+              "source_type": "drive_file_id",
+              "source_ref": "FILE_EX_004",
+              "file_name": "恰好20M汇总.xlsx"
+            }
+          ]
+        }
+      ],
+      "todos": [],
+      "reply_logs": [],
+      "category_corrections": [],
+      "audit_logs": [],
+      "attachments": [
+        {
+          "attachment_id": "att_ex_001",
+          "source_type": "media_id",
+          "source_ref": "$MEDIA_EX_001",
+          "file_name": "image_ex_001.png",
+          "mime_type": "image/png",
+          "size_bytes": 412345,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "relay_status": "ready",
+          "skip_reason": null,
+          "expires_at": "2026-12-30T09:20:00+08:00",
+          "ref_message_ids": [
+            "msg_ex_003",
+            "msg_ex_005"
+          ]
+        },
+        {
+          "attachment_id": "att_ex_004",
+          "source_type": "drive_file_id",
+          "source_ref": "FILE_EX_004",
+          "file_name": "恰好20M汇总.xlsx",
+          "mime_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "size_bytes": 20971520,
+          "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "relay_status": "ready",
+          "skip_reason": null,
+          "expires_at": "2026-12-30T09:50:00+08:00",
+          "ref_message_ids": [
+            "msg_ex_005"
+          ]
+        }
+      ]
+    }
+  ]
+}

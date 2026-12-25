@@ -1,0 +1,469 @@
+{
+  "format": "shanhe-p2a-wire-v1",
+  "contract_doc": "docs/P2A_TASKS_CONTRACT_v1.md",
+  "generated_from": "FastAPI TestClient raw response.content bytes (no wrapper added)",
+  "mock_scope": {
+    "simulated_upstream": "MockGoogleTasksAdapter (in-memory Google Tasks API v1 simulation)",
+    "covered_in_mock": [
+      "multi-list & empty list pagination",
+      "updated_min incremental filtering",
+      "show_completed / show_hidden / show_deleted / show_assigned=false",
+      "due_date <-> due mapping & independent deadline preservation on PATCH",
+      "monotonic etag & 409 TASK_CONFLICT with latest_task",
+      "external client create/edit/complete/delete",
+      "post-write timeout (response lost -> 504 unknown) & upstream pagination recovery",
+      "auth_error (503 GOOGLE_AUTH_EXPIRED) & rate limit (429)"
+    ],
+    "not_tested_against_real_google": [
+      "Real Google OAuth Production consent screen status",
+      "Real Google Tasks HTTP If-Match 412 behavior & upstream showDeleted retention window"
+    ]
+  },
+  "steps": [
+    {
+      "step": 1,
+      "file": "01_lists_page1.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/lists",
+        "query": {
+          "page_size": 2
+        },
+        "body": null
+      },
+      "http_status": 200,
+      "note": "清单第1页（共3个清单）",
+      "expected": {
+        "list_count": 2,
+        "has_more": true
+      }
+    },
+    {
+      "step": 2,
+      "file": "02_lists_page2.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/lists",
+        "query": {
+          "page_size": 2,
+          "page_token": "2"
+        },
+        "body": null
+      },
+      "http_status": 200,
+      "note": "清单第2页（含空清单）",
+      "expected": {
+        "list_count": 1,
+        "has_more": false
+      }
+    },
+    {
+      "step": 3,
+      "file": "03_work_tasks_page1_partial.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "query": {
+          "tasklist_id": "list_work_01",
+          "page_size": 2
+        },
+        "body": null
+      },
+      "http_status": 200,
+      "note": "工作清单第1页（partial，计数未知；若此时中断应丢弃水位）",
+      "expected": {
+        "sync_state": "partial",
+        "open_count": null,
+        "open_count_known": false,
+        "item_count": 2,
+        "has_more": true
+      }
+    },
+    {
+      "step": 4,
+      "file": "04_work_tasks_page2_complete.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "query": {
+          "tasklist_id": "list_work_01",
+          "page_size": 2,
+          "page_token": "2"
+        },
+        "body": null
+      },
+      "http_status": 200,
+      "note": "工作清单第2页（complete，本地汇总后未完成=2，已过滤分配型任务）",
+      "expected": {
+        "sync_state": "complete",
+        "item_count": 1,
+        "has_more": false,
+        "local_list_open_count_after_merge": 2
+      }
+    },
+    {
+      "step": 5,
+      "file": "05_personal_tasks_single_complete.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "query": {
+          "tasklist_id": "list_personal_02",
+          "page_size": 50
+        },
+        "body": null
+      },
+      "http_status": 200,
+      "note": "个人清单单页完整（双清单全选便签数=3，仅选个人=1）",
+      "expected": {
+        "sync_state": "complete",
+        "open_count": 1,
+        "open_count_known": true,
+        "item_count": 1
+      }
+    },
+    {
+      "step": 6,
+      "file": "06_empty_list_complete.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "query": {
+          "tasklist_id": "list_empty_03",
+          "page_size": 50
+        },
+        "body": null
+      },
+      "http_status": 200,
+      "note": "空清单单页完整，明确区分真零(0)与计数未知(null)",
+      "expected": {
+        "sync_state": "complete",
+        "open_count": 0,
+        "open_count_known": true,
+        "item_count": 0
+      }
+    },
+    {
+      "step": 7,
+      "file": "07_create_same_title_1.json",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks",
+        "query": {},
+        "body": {
+          "tasklist_id": "list_work_01",
+          "title": "同名巡检任务",
+          "user_notes": "第1份巡检",
+          "due_date": "2026-12-27",
+          "operation_id": "op-wire-same-1"
+        }
+      },
+      "http_status": 201,
+      "note": "独立新建同名任务 #1（不伪造钉钉卡片）",
+      "expected": {
+        "http_status": 201,
+        "origin": "desktop_standalone",
+        "card_id": null
+      }
+    },
+    {
+      "step": 8,
+      "file": "08_create_same_title_2.json",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks",
+        "query": {},
+        "body": {
+          "tasklist_id": "list_work_01",
+          "title": "同名巡检任务",
+          "user_notes": "第2份巡检",
+          "operation_id": "op-wire-same-2"
+        }
+      },
+      "http_status": 201,
+      "note": "独立新建同名任务 #2（不同 operation_id，允许同名并存）",
+      "expected": {
+        "http_status": 201
+      }
+    },
+    {
+      "step": 9,
+      "file": "09_create_duplicate_replay.json",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks",
+        "query": {},
+        "body": {
+          "tasklist_id": "list_work_01",
+          "title": "同名巡检任务",
+          "user_notes": "第1份巡检",
+          "due_date": "2026-12-27",
+          "operation_id": "op-wire-same-1"
+        }
+      },
+      "http_status": 201,
+      "note": "重复提交 op-wire-same-1，直接重放不重复创建",
+      "expected": {
+        "idempotent_replay": true,
+        "google_task_id": "gtask-desk-1"
+      }
+    },
+    {
+      "step": 10,
+      "file": "10_create_response_lost_504.json",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks",
+        "query": {},
+        "body": {
+          "tasklist_id": "list_work_01",
+          "title": "响应丢失核对任务",
+          "user_notes": "模拟超时",
+          "operation_id": "op-wire-lost-1"
+        }
+      },
+      "http_status": 504,
+      "note": "上游已写入但回包超时丢失 -> 504 UPSTREAM_TIMEOUT, operation_state=unknown",
+      "expected": {
+        "error_code": "UPSTREAM_TIMEOUT",
+        "operation_state": "unknown",
+        "server_accepted": true,
+        "google_synced": false
+      }
+    },
+    {
+      "step": 11,
+      "file": "11_operation_recover_after_restart.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/operations/op-wire-lost-1",
+        "query": {
+          "reconcile": true
+        },
+        "body": null
+      },
+      "http_status": 200,
+      "note": "服务重启后查询操作结果，分页扫上游恢复为 succeeded 且不重复建任务",
+      "expected": {
+        "operation_state": "succeeded",
+        "recovered_from_upstream": true,
+        "google_synced": true
+      }
+    },
+    {
+      "step": 12,
+      "file": "12_patch_keep_due_protect_markers.json",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/tasks/list_work_01/gtask_w_01",
+        "query": {},
+        "body": {
+          "user_notes": "桌面更新后的纯净备注",
+          "expected_etag": "\"etag-mock-0004\"",
+          "operation_id": "op-wire-patch-keep"
+        }
+      },
+      "http_status": 200,
+      "note": "PATCH 缺省 due_date 保留原值 2026-12-25，自动回拼 [sync:card_1001]，保留 deadline",
+      "expected": {
+        "due_date": "2026-12-25",
+        "marker_preserved": "[sync:card_1001]",
+        "has_google_deadline": true
+      }
+    },
+    {
+      "step": 13,
+      "file": "13_patch_clear_due_date.json",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/tasks/list_work_01/gtask_w_01",
+        "query": {},
+        "body": {
+          "due_date": null,
+          "expected_etag": "\"etag-mock-0012\"",
+          "operation_id": "op-wire-patch-clear"
+        }
+      },
+      "http_status": 200,
+      "note": "PATCH 显式 due_date: null 清空截止日期，deadline 仍保留",
+      "expected": {
+        "due_date": null,
+        "has_google_deadline": true
+      }
+    },
+    {
+      "step": 14,
+      "file": "14_complete_task.json",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/list_work_01/gtask_w_01/complete",
+        "query": {},
+        "body": {
+          "expected_etag": "\"etag-mock-0013\"",
+          "operation_id": "op-wire-comp-1"
+        }
+      },
+      "http_status": 200,
+      "note": "标记任务完成",
+      "expected": {
+        "task_status": "completed",
+        "completed_at_not_null": true
+      }
+    },
+    {
+      "step": 15,
+      "file": "15_reopen_task.json",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/list_work_01/gtask_w_01/reopen",
+        "query": {},
+        "body": {
+          "expected_etag": "\"etag-mock-0014\"",
+          "operation_id": "op-wire-reopen-1"
+        }
+      },
+      "http_status": 200,
+      "note": "恢复任务为未完成",
+      "expected": {
+        "task_status": "needsAction",
+        "completed_at": null
+      }
+    },
+    {
+      "step": 16,
+      "file": "16_incremental_external_changes.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "query": {
+          "tasklist_id": "list_work_01",
+          "updated_min": "2026-12-23T10:25:06Z",
+          "page_size": 50
+        },
+        "body": null
+      },
+      "http_status": 200,
+      "note": "增量拉取外部新增/修改/完成/删除（partial 不使完整基线失效）",
+      "expected": {
+        "sync_mode": "incremental",
+        "sync_state": "partial",
+        "baseline_invalidation": false,
+        "open_count": null,
+        "open_count_known": false
+      }
+    },
+    {
+      "step": 17,
+      "file": "17_conflict_409_etag.json",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/tasks/list_work_01/gtask_w_01",
+        "query": {},
+        "body": {
+          "title": "桌面旧etag改名",
+          "expected_etag": "\"etag-mock-0015\"",
+          "operation_id": "op-wire-conflict-1"
+        }
+      },
+      "http_status": 409,
+      "note": "持旧 etag 编辑触发 409 TASK_CONFLICT 并返回 latest_task",
+      "expected": {
+        "error_code": "TASK_CONFLICT",
+        "latest_title": "核对教学检查表（手机已改）"
+      }
+    },
+    {
+      "step": 18,
+      "file": "18_delete_task.json",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/tasks/list_work_01/gtask_w_01",
+        "query": {
+          "operation_id": "op-wire-del-1",
+          "expected_etag": "\"etag-mock-0017\""
+        },
+        "body": null
+      },
+      "http_status": 200,
+      "note": "持最新 etag 删除任务",
+      "expected": {
+        "is_deleted": true,
+        "already_deleted": false
+      }
+    },
+    {
+      "step": 19,
+      "file": "19_edit_deleted_404.json",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/tasks/list_work_01/gtask_w_01",
+        "query": {},
+        "body": {
+          "title": "编辑已删除任务",
+          "operation_id": "op-wire-edit-deleted"
+        }
+      },
+      "http_status": 404,
+      "note": "对已删除任务发起修改 -> 404 TASK_DELETED",
+      "expected": {
+        "error_code": "TASK_DELETED",
+        "is_deleted": true
+      }
+    },
+    {
+      "step": 20,
+      "file": "20_auth_expired_503.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "query": {
+          "tasklist_id": "list_work_01",
+          "page_size": 50
+        },
+        "body": null
+      },
+      "http_status": 503,
+      "note": "Google OAuth 授权失效 -> 503，严禁返回假零值",
+      "expected": {
+        "error_code": "GOOGLE_AUTH_EXPIRED",
+        "sync_ok": false,
+        "open_count": null,
+        "open_count_known": false
+      }
+    },
+    {
+      "step": 21,
+      "file": "21_rate_limited_429.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/lists",
+        "query": {},
+        "body": null
+      },
+      "http_status": 429,
+      "note": "触发单客户端 RPM 限流 -> 429 RATE_LIMITED",
+      "expected": {
+        "error_code": "RATE_LIMITED",
+        "retryable": true
+      }
+    },
+    {
+      "step": 22,
+      "file": "22_scope_forbidden_403.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "query": {
+          "tasklist_id": "list_work_01"
+        },
+        "body": null
+      },
+      "http_status": 403,
+      "note": "日记归档凭据(archive:read)访问任务接口被拒 -> 403",
+      "expected": {
+        "error_code": "INSUFFICIENT_SCOPE",
+        "retryable": false
+      }
+    }
+  ]
+}

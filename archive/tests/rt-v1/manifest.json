@@ -1,0 +1,77 @@
+{
+  "protocol": "P1 v1.2",
+  "synthetic": true,
+  "snapshot_files": [
+    "snapshot-01.json",
+    "snapshot-02.json"
+  ],
+  "delta_files": [
+    "delta-01.json",
+    "delta-02.json",
+    "delta-03.json",
+    "delta-04.json"
+  ],
+  "final_snapshot_files": [
+    "final_snapshot-01.json",
+    "final_snapshot-02.json"
+  ],
+  "sha256": {
+    "snapshot-01.json": "0cf187c2f9f8dd13105ccc340297847383225082bf37c52b880bef5331455aae",
+    "snapshot-02.json": "4f6c36a7f10953ca115228a47a974ef0a0a4b78c2eba2502f28e9ccfe514a58d",
+    "delta-01.json": "36174e02444460116ef627b7a970ba3391b77e6514be51d694abd5cd38132570",
+    "delta-02.json": "0196154802e8ba49dfad9d8d6032b5888c2544d5b7578d6844bc3f0a50a975cd",
+    "delta-03.json": "7df7d1c6fabec84f296f88413d592b2799d54eba899a933ebee41d0e0dc02c1a",
+    "delta-04.json": "fc0b4c456c707148e1e6a0562296f3aa50801edd4c1983aac6f22fa4b7a5ecf7",
+    "final_snapshot-01.json": "8b3b9b864c747ca67920390684d6da708430c1861c0ac39f98689d62f9cef4fd",
+    "final_snapshot-02.json": "6685e242e856c57fa19c2caa9820135ed6216dfac62c8ee1c8858bfc5cbc6831"
+  },
+  "snapshot_counts": {
+    "cards": 3,
+    "messages": 3,
+    "todos": 0,
+    "reply_logs": 0,
+    "category_corrections": 0,
+    "audit_logs": 1,
+    "distinct_attachment_refs": 0,
+    "cards_by_status": {
+      "pending": 2,
+      "ignored": 1,
+      "todo": 0,
+      "replied": 0
+    }
+  },
+  "resume_delta_cursor": "ep_564ffc8d169f4f28:9",
+  "next_cursor": "ep_564ffc8d169f4f28:19",
+  "final_snapshot_counts": {
+    "cards": 4,
+    "messages": 8,
+    "todos": 0,
+    "reply_logs": 0,
+    "category_corrections": 0,
+    "audit_logs": 1,
+    "distinct_attachment_refs": 0,
+    "cards_by_status": {
+      "pending": 3,
+      "ignored": 1,
+      "todo": 0,
+      "replied": 0
+    }
+  },
+  "expected": {
+    "enriched_message_id": "live-1",
+    "enriched_text": "示例补充完整内容",
+    "enriched_sender_id": "u1",
+    "self_message_id": "own",
+    "preserved_ignored_card": 1,
+    "new_messages": 5,
+    "duplicate_events": 0,
+    "same_conversation_different_profiles": [
+      "old",
+      "org-b"
+    ],
+    "event_types": [
+      "card.upserted",
+      "message.created"
+    ]
+  }
+}

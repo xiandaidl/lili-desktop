@@ -1,0 +1,1 @@
+{"api_version":"1","error":{"code":"UPSTREAM_TIMEOUT","message":"调用 Google Tasks 超时，结果未知，请查询操作状态或使用原 operation_id 重试: 模拟上游创建成功后响应超时丢失","retryable":true,"retry_after_seconds":null},"operation_id":"op-wire-lost-1","operation_state":"unknown","server_accepted":true,"google_synced":false}

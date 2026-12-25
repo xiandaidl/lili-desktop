@@ -1,0 +1,1 @@
+{"api_version":"1","error":{"code":"GOOGLE_AUTH_EXPIRED","message":"云端 Google OAuth 授权失效，需管理员重新授权: invalid_grant: Token has been expired or revoked.","retryable":false,"retry_after_seconds":null},"sync_ok":false,"sync_state":"auth_error","open_count":null,"open_count_known":false,"baseline_invalidation":false,"upstream_status":400}

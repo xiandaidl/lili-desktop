@@ -1,0 +1,38 @@
+{
+  "stage": "P2-B_PLANNED_NOT_IMPLEMENTED_IN_P1",
+  "attachment_expired_http_410": {
+    "api_version": "1",
+    "error": {
+      "code": "ATTACHMENT_EXPIRED",
+      "message": "临时中转副本已满 7 天清理，原消息与元数据仍保留，可按需重新申请从上游换取。",
+      "retryable": false,
+      "retry_after_seconds": null
+    },
+    "attachment": {
+      "attachment_id": "att_ex_002",
+      "message_id": "msg_ex_003",
+      "source_type": "drive_file_id",
+      "source_ref": "FILE_EX_002",
+      "file_name": "历史参考.pdf",
+      "size_bytes": 1543210,
+      "relay_status": "expired",
+      "expires_at": "2026-12-22T09:20:00+08:00",
+      "acked_at": null
+    }
+  },
+  "attachment_ack_idempotent_replay_http_200": {
+    "api_version": "1",
+    "ok": true,
+    "idempotent_replay": true,
+    "attachment_id": "att_ex_001",
+    "client_id": "desktop_archive_01",
+    "receipt_id": "ack_ex_001",
+    "relay_status": "acked_cleaned",
+    "remaining_unacked_refs": 0,
+    "ref_message_ids": [
+      "msg_ex_003",
+      "msg_ex_005"
+    ],
+    "temp_file_deleted": true
+  }
+}

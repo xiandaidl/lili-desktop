@@ -1,0 +1,1 @@
+{"api_version":"1","error":{"code":"EPOCH_CHANGED","message":"数据库世代已更换（可能从旧备份恢复或重建），严禁仅凭自增 ID 覆盖本地档案，请重建全量快照","retryable":false,"retry_after_seconds":null},"cursor_epoch_id":"ep_7f5c6e712140499e","current_epoch_id":"ep_3ac51a3f0e374df9","rebuild_required":true}

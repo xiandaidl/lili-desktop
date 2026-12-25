@@ -1,0 +1,388 @@
+{
+  "format": "shanhe-unified-p1-v1.2-p2a-v1.1-wire-raw-http-bodies",
+  "contract_docs": [
+    "docs/UNIFIED_CONTRACT_v1.md",
+    "docs/P1_SYNC_CONTRACT_v1.2.md",
+    "docs/P2A_TASKS_CONTRACT_v1.1.md"
+  ],
+  "test_vectors_file": "test_vectors_legacy_backfill.json",
+  "generated_from": "Isolated unified FastAPI TestClient + temp SQLite DB + persisted MockGoogleTasksAdapter state file (zero wrappers, zero real data)",
+  "old_epoch_id": "ep_7f5c6e712140499e",
+  "new_epoch_id": "ep_3ac51a3f0e374df9",
+  "final_p1_cursor": "ep_3ac51a3f0e374df9:13",
+  "final_p1_counts": {
+    "cards": 3,
+    "messages": 3,
+    "todos": 3,
+    "reply_logs": 6,
+    "category_corrections": 0,
+    "audit_logs": 5,
+    "distinct_attachment_refs": 2,
+    "cards_by_status": {
+      "pending": 0,
+      "ignored": 0,
+      "todo": 2,
+      "replied": 1
+    }
+  },
+  "steps": [
+    {
+      "step": 1,
+      "file": "01_p1_snapshot_page1.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/snapshot",
+        "params": {
+          "limit": 2
+        }
+      },
+      "http_status": 200,
+      "note": "P1 v1.2 升级后全量快照第1页（含历史同秒 _2 消歧与 Outbox 唯一待办）",
+      "expected": {
+        "epoch_id": "ep_7f5c6e712140499e",
+        "has_more": true,
+        "items_count": 2
+      }
+    },
+    {
+      "step": 2,
+      "file": "02_p1_snapshot_page2.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/snapshot",
+        "params": {
+          "cursor": "<page1.next_cursor>",
+          "limit": 2
+        }
+      },
+      "http_status": 200,
+      "note": "P1 v1.2 全量快照末页",
+      "expected": {
+        "epoch_id": "ep_7f5c6e712140499e",
+        "has_more": false,
+        "resume_delta_cursor": "ep_7f5c6e712140499e:4",
+        "snapshot_counts": {
+          "cards": 3,
+          "messages": 3,
+          "todos": 3,
+          "reply_logs": 2,
+          "category_corrections": 0,
+          "audit_logs": 1,
+          "distinct_attachment_refs": 2,
+          "cards_by_status": {
+            "pending": 0,
+            "ignored": 0,
+            "todo": 3,
+            "replied": 0
+          }
+        }
+      }
+    },
+    {
+      "step": 3,
+      "file": "03_p2a_lists.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/lists"
+      },
+      "http_status": 200,
+      "note": "P2-A 多清单与空清单读取",
+      "expected": {
+        "lists_count": 3
+      }
+    },
+    {
+      "step": 4,
+      "file": "04_p2a_tasks_work_outbox_linked.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "params": {
+          "tasklist_id": "list_work_01"
+        }
+      },
+      "http_status": 200,
+      "note": "Outbox 创建任务即刻可读且精准关联 Card 1；历史歧义无标记 mock-gtask-1 拒绝误关联",
+      "expected": {
+        "outbox_google_task_id": "mock-gtask-card_1-2598fa76",
+        "outbox_card_id": 1,
+        "ambiguous_card_id": null
+      }
+    },
+    {
+      "step": 5,
+      "file": "05_p2a_tasks_personal_cross_list_safe.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks",
+        "params": {
+          "tasklist_id": "list_personal_01"
+        }
+      },
+      "http_status": 200,
+      "note": "跨清单同名 ID 不得误关联默认清单卡片",
+      "expected": {
+        "card_id": null
+      }
+    },
+    {
+      "step": 6,
+      "file": "06_p2a_patch_outbox_task.json",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/tasks/list_work_01/mock-gtask-card_1-2598fa76"
+      },
+      "http_status": 200,
+      "note": "P2-A 编辑 Outbox 任务并保留 [sync:card_1] 标记",
+      "expected": {
+        "system_markers": [
+          "[sync:card_1]"
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "file": "07_p2a_complete_outbox_task.json",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/list_work_01/mock-gtask-card_1-2598fa76/complete"
+      },
+      "http_status": 200,
+      "note": "P2-A 完成 Outbox 任务",
+      "expected": {
+        "task_status": "completed"
+      }
+    },
+    {
+      "step": 8,
+      "file": "08_p2a_reopen_outbox_task.json",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks/list_work_01/mock-gtask-card_1-2598fa76/reopen"
+      },
+      "http_status": 200,
+      "note": "P2-A 恢复 Outbox 任务",
+      "expected": {
+        "task_status": "needsAction"
+      }
+    },
+    {
+      "step": 9,
+      "file": "09_p2a_create_same_title_1.json",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks"
+      },
+      "http_status": 201,
+      "note": "同名桌面任务 #1",
+      "expected": {
+        "google_task_id": "gtask-desk-1"
+      }
+    },
+    {
+      "step": 10,
+      "file": "10_p2a_create_same_title_2.json",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks"
+      },
+      "http_status": 201,
+      "note": "同名桌面任务 #2（ID 互异）",
+      "expected": {
+        "google_task_id": "gtask-desk-2"
+      }
+    },
+    {
+      "step": 11,
+      "file": "11_p2a_create_timeout_504.json",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tasks"
+      },
+      "http_status": 504,
+      "note": "写后超时响应丢失（重启前）",
+      "expected": {
+        "operation_state": "unknown",
+        "error_code": "UPSTREAM_TIMEOUT"
+      }
+    },
+    {
+      "step": 12,
+      "file": "12_p2a_recover_after_restart.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/operations/op-u-lost-1"
+      },
+      "http_status": 200,
+      "note": "重启后查单恢复成功（历史错误迁入 previous_error，模拟任务持久化未丢失）",
+      "expected": {
+        "operation_state": "succeeded",
+        "http_status": 200,
+        "error_code": null,
+        "previous_error_code": "UPSTREAM_TIMEOUT"
+      }
+    },
+    {
+      "step": 13,
+      "file": "13_p2a_delete_outbox_task.json",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/tasks/list_work_01/mock-gtask-card_1-2598fa76"
+      },
+      "http_status": 200,
+      "note": "重启后 P2-A 删除 Outbox 任务",
+      "expected": {
+        "is_deleted": true,
+        "already_deleted": false
+      }
+    },
+    {
+      "step": 14,
+      "file": "14_p1_delta_zero_circular_writes.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/changes",
+        "params": {
+          "cursor": "ep_7f5c6e712140499e:4",
+          "limit": 50
+        }
+      },
+      "http_status": 200,
+      "note": "验证所有 P2-A 读写删操作对 P1 归档零循环写入",
+      "expected": {
+        "events_count": 0,
+        "next_cursor": "ep_7f5c6e712140499e:4"
+      }
+    },
+    {
+      "step": 15,
+      "file": "15_p1_delta_v12_replies.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/changes",
+        "params": {
+          "cursor": "ep_7f5c6e712140499e:4",
+          "limit": 50
+        }
+      },
+      "http_status": 200,
+      "note": "P1 v1.2 无 taskId 失败 + 同秒两次真实重试 + 成功回复幂等重放（0 重复）",
+      "expected": {
+        "events_count": 8,
+        "next_cursor": "ep_7f5c6e712140499e:12"
+      }
+    },
+    {
+      "step": 16,
+      "file": "16_p1_410_epoch_changed.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/changes",
+        "params": {
+          "cursor": "ep_7f5c6e712140499e:12",
+          "limit": 50
+        }
+      },
+      "http_status": 410,
+      "note": "轮换 epoch 后旧游标返回 410 EPOCH_CHANGED",
+      "expected": {
+        "error_code": "EPOCH_CHANGED",
+        "current_epoch_id": "ep_3ac51a3f0e374df9"
+      }
+    },
+    {
+      "step": 17,
+      "file": "17_p1_new_epoch_snapshot.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/snapshot",
+        "params": {
+          "limit": 10
+        }
+      },
+      "http_status": 200,
+      "note": "新世代全量快照：6 条 reply_attempt_id 跨世代完整保留，P1 todos 投递历史保留未受 P2-A 删除影响",
+      "expected": {
+        "epoch_id": "ep_3ac51a3f0e374df9",
+        "snapshot_counts": {
+          "cards": 3,
+          "messages": 3,
+          "todos": 3,
+          "reply_logs": 6,
+          "category_corrections": 0,
+          "audit_logs": 5,
+          "distinct_attachment_refs": 2,
+          "cards_by_status": {
+            "pending": 0,
+            "ignored": 0,
+            "todo": 2,
+            "replied": 1
+          }
+        },
+        "reply_attempt_ids": [
+          "ra_leg_1da924a510ed08831766e30f",
+          "ra_leg_1da924a510ed08831766e30f_2",
+          "ra_5c14c6645c3543daa4605a7d",
+          "ra_7072637886e045809b662fc3",
+          "ra_d5577a501df3417c8325ecf4",
+          "ra_a1aaaf53009f40639c1ca646"
+        ]
+      }
+    },
+    {
+      "step": 18,
+      "file": "18_err_403_legacy_token_tasks_forbidden.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/lists"
+      },
+      "http_status": 403,
+      "note": "旧 API_TOKEN 严禁越权访问 P2-A 任务接口",
+      "expected": {
+        "error_code": "INSUFFICIENT_SCOPE"
+      }
+    },
+    {
+      "step": 19,
+      "file": "19_err_403_cross_client_op_forbidden.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/operations/op-u-lost-1"
+      },
+      "http_status": 403,
+      "note": "跨客户端查单返回 403 OPERATION_FORBIDDEN",
+      "expected": {
+        "error_code": "OPERATION_FORBIDDEN"
+      }
+    },
+    {
+      "step": 20,
+      "file": "20_err_403_archive_token_tasks_forbidden.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/tasks/lists"
+      },
+      "http_status": 403,
+      "note": "archive:read 凭据访问 P2-A 返回 403",
+      "expected": {
+        "error_code": "INSUFFICIENT_SCOPE"
+      }
+    },
+    {
+      "step": 21,
+      "file": "21_err_403_tasks_token_archive_forbidden.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/snapshot",
+        "params": {
+          "limit": 10
+        }
+      },
+      "http_status": 403,
+      "note": "tasks:read,tasks:write 凭据访问 P1 归档返回 403",
+      "expected": {
+        "error_code": "INSUFFICIENT_SCOPE"
+      }
+    }
+  ]
+}

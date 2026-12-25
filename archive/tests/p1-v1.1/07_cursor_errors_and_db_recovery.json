@@ -1,0 +1,68 @@
+{
+  "invalid_cursor_http_400": {
+    "api_version": "1",
+    "error": {
+      "code": "INVALID_CURSOR",
+      "message": "游标格式无效，应为 <epoch_id>:<非负整数seq>",
+      "retryable": false,
+      "retry_after_seconds": null
+    }
+  },
+  "cursor_expired_pruned_http_410": {
+    "api_version": "1",
+    "error": {
+      "code": "CURSOR_EXPIRED",
+      "message": "游标对应的历史变更事件已裁剪，请重建全量快照",
+      "retryable": false,
+      "retry_after_seconds": null
+    },
+    "after_seq": 2,
+    "min_available_seq": 500,
+    "current_epoch_id": "ep_demo_0001",
+    "rebuild_required": true
+  },
+  "cursor_ahead_rollback_http_410": {
+    "api_version": "1",
+    "error": {
+      "code": "CURSOR_AHEAD",
+      "message": "客户端游标超前于服务端最大变更序号（数据库可能已回滚），请重建全量快照",
+      "retryable": false,
+      "retry_after_seconds": null
+    },
+    "after_seq": 22,
+    "server_max_seq": 14,
+    "current_epoch_id": "ep_demo_0001",
+    "rebuild_required": true
+  },
+  "epoch_changed_db_restored_http_410": {
+    "api_version": "1",
+    "error": {
+      "code": "EPOCH_CHANGED",
+      "message": "数据库世代已更换（可能从旧备份恢复或重建），严禁仅凭自增 ID 覆盖本地档案，请重建全量快照",
+      "retryable": false,
+      "retry_after_seconds": null
+    },
+    "cursor_epoch_id": "ep_demo_0001",
+    "current_epoch_id": "ep_demo_0002",
+    "rebuild_required": true
+  },
+  "new_epoch_recovery_guidance": {
+    "stable_cross_epoch_keys": {
+      "raw_messages": "message_id",
+      "conversations": "conversation_id",
+      "todos": "google_task_id",
+      "reply_logs": "open_task_id (sent only)",
+      "categories": "code"
+    },
+    "epoch_scoped_keys_do_not_blindly_overwrite": [
+      "cards.id",
+      "raw_messages.id",
+      "todos.id",
+      "reply_logs.id",
+      "category_corrections.id",
+      "audit_logs.id",
+      "change_events.seq"
+    ],
+    "local_delete_policy": "本地标记已删除的日记条目记录墓碑（如按 message_id / diary_id），新世代全量重拉时不恢复本地已删日记，也不向云端发起删除。"
+  }
+}

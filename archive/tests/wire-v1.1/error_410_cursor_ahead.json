@@ -1,0 +1,1 @@
+{"api_version":"1","error":{"code":"CURSOR_AHEAD","message":"客户端游标超前于服务端最大变更序号（数据库可能已回滚），请重建全量快照","retryable":false,"retry_after_seconds":null},"after_seq":124,"server_max_seq":24,"current_epoch_id":"ep_375c10f564084f1b","rebuild_required":true}

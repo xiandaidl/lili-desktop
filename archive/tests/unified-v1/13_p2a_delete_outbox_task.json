@@ -1,0 +1,1 @@
+{"api_version":"1","ok":true,"operation_id":"op-u-del-1","operation_state":"succeeded","idempotent_replay":false,"server_accepted":true,"google_synced":true,"tasklist_id":"list_work_01","google_task_id":"mock-gtask-card_1-2598fa76","is_deleted":true,"already_deleted":false,"deleted_at":"2026-12-23T10:02:00+08:00"}

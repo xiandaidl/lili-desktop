@@ -1,0 +1,241 @@
+{
+  "format": "shanhe-p1-v1.2-wire-raw-http-bodies",
+  "contract_doc": "docs/P1_SYNC_CONTRACT_v1.2.md",
+  "test_vectors_file": "test_vectors_legacy_backfill.json",
+  "generated_from": "Isolated P1 v1.2 FastAPI TestClient + temporary SQLite DB (zero wrappers, zero real data)",
+  "old_epoch_id": "ep_v12wire_old0001",
+  "new_epoch_id": "ep_716d5ea325d24012",
+  "final_cursor": "ep_716d5ea325d24012:20",
+  "final_counts": {
+    "cards": 5,
+    "messages": 5,
+    "todos": 2,
+    "reply_logs": 6,
+    "category_corrections": 0,
+    "audit_logs": 6,
+    "distinct_attachment_refs": 3,
+    "cards_by_status": {
+      "pending": 1,
+      "ignored": 0,
+      "todo": 2,
+      "replied": 2
+    }
+  },
+  "steps": [
+    {
+      "step": 1,
+      "file": "01_legacy_migrated_snapshot_page1.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/snapshot",
+        "params": {
+          "limit": 2
+        }
+      },
+      "http_status": 200,
+      "note": "旧库 v1.2 迁移后全量快照第 1 页，验证历史回复确定性回填 ra_leg_*",
+      "expected": {
+        "epoch_id": "ep_v12wire_old0001",
+        "items_count": 2,
+        "has_more": true
+      }
+    },
+    {
+      "step": 2,
+      "file": "02_legacy_migrated_snapshot_page2.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/snapshot",
+        "params": {
+          "cursor": "<page1.next_cursor>",
+          "limit": 2
+        }
+      },
+      "http_status": 200,
+      "note": "旧库 v1.2 迁移后全量快照末页",
+      "expected": {
+        "epoch_id": "ep_v12wire_old0001",
+        "has_more": false,
+        "resume_delta_cursor": "ep_v12wire_old0001:1",
+        "snapshot_counts": {
+          "cards": 3,
+          "messages": 3,
+          "todos": 0,
+          "reply_logs": 2,
+          "category_corrections": 0,
+          "audit_logs": 0,
+          "distinct_attachment_refs": 2,
+          "cards_by_status": {
+            "pending": 2,
+            "ignored": 0,
+            "todo": 0,
+            "replied": 1
+          }
+        },
+        "legacy_reply_attempt_ids": [
+          "ra_leg_ca0bb7bd8086bb87960cbc0c",
+          "ra_leg_2701450be923da6b1b911758"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "file": "03_delta_v12_scenarios_page1.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/changes",
+        "params": {
+          "cursor": "ep_v12wire_old0001:1",
+          "limit": 6
+        }
+      },
+      "http_status": 200,
+      "note": "增量第 1 页：无 open_task_id 失败回复 + 同秒同正文两次真实失败重试（reply_attempt_id 互异）",
+      "expected": {
+        "events_count": 6,
+        "has_more": true,
+        "next_cursor": "ep_v12wire_old0001:7"
+      }
+    },
+    {
+      "step": 4,
+      "file": "04_delta_v12_scenarios_page2.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/changes",
+        "params": {
+          "cursor": "ep_v12wire_old0001:7",
+          "limit": 50
+        }
+      },
+      "http_status": 200,
+      "note": "增量第 2 页：成功回复（含幂等重放零重复事件）+ 两条独立待办（google_task_id 互异）",
+      "expected": {
+        "events_count": 12,
+        "has_more": false,
+        "next_cursor": "ep_v12wire_old0001:19"
+      }
+    },
+    {
+      "step": 5,
+      "file": "05_delta_empty_poll.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/changes",
+        "params": {
+          "cursor": "ep_v12wire_old0001:19",
+          "limit": 50
+        }
+      },
+      "http_status": 200,
+      "note": "空轮询确认游标稳定不变",
+      "expected": {
+        "events_count": 0,
+        "has_more": false,
+        "next_cursor": "ep_v12wire_old0001:19"
+      }
+    },
+    {
+      "step": 6,
+      "file": "06_old_cursor_410_epoch_changed.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/changes",
+        "params": {
+          "cursor": "ep_v12wire_old0001:19",
+          "limit": 50
+        }
+      },
+      "http_status": 410,
+      "note": "轮换 epoch 后旧游标返回 410 EPOCH_CHANGED",
+      "expected": {
+        "error_code": "EPOCH_CHANGED",
+        "current_epoch_id": "ep_716d5ea325d24012",
+        "rebuild_required": true
+      }
+    },
+    {
+      "step": 7,
+      "file": "07_new_epoch_snapshot_page1.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/snapshot",
+        "params": {
+          "limit": 3
+        }
+      },
+      "http_status": 200,
+      "note": "新世代全量快照第 1 页",
+      "expected": {
+        "epoch_id": "ep_716d5ea325d24012",
+        "items_count": 3,
+        "has_more": true
+      }
+    },
+    {
+      "step": 8,
+      "file": "08_new_epoch_snapshot_page2.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/snapshot",
+        "params": {
+          "cursor": "<page1.next_cursor>",
+          "limit": 3
+        }
+      },
+      "http_status": 200,
+      "note": "新世代全量快照末页：6 条回复 reply_attempt_id 与旧世代逐位一致，两条待办 google_task_id 互异",
+      "expected": {
+        "epoch_id": "ep_716d5ea325d24012",
+        "has_more": false,
+        "resume_delta_cursor": "ep_716d5ea325d24012:20",
+        "snapshot_counts": {
+          "cards": 5,
+          "messages": 5,
+          "todos": 2,
+          "reply_logs": 6,
+          "category_corrections": 0,
+          "audit_logs": 6,
+          "distinct_attachment_refs": 3,
+          "cards_by_status": {
+            "pending": 1,
+            "ignored": 0,
+            "todo": 2,
+            "replied": 2
+          }
+        },
+        "reply_attempt_ids": [
+          "ra_leg_ca0bb7bd8086bb87960cbc0c",
+          "ra_leg_2701450be923da6b1b911758",
+          "ra_d44467326d8247fd9d159ed9",
+          "ra_179b8d59674645b9904e6035",
+          "ra_443d3206317340a7be38f53d",
+          "ra_4c5200631a2c46918c67c908"
+        ],
+        "google_task_ids": [
+          "mock-gtask-card_4-80ca50ac",
+          "mock-gtask-card_5-3a55f61c"
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "file": "09_new_epoch_delta_empty_poll.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/changes",
+        "params": {
+          "cursor": "ep_716d5ea325d24012:20",
+          "limit": 50
+        }
+      },
+      "http_status": 200,
+      "note": "新世代空轮询",
+      "expected": {
+        "events_count": 0,
+        "has_more": false,
+        "next_cursor": "ep_716d5ea325d24012:20"
+      }
+    }
+  ]
+}

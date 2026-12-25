@@ -1,0 +1,785 @@
+{
+  "p1": [
+    200,
+    {
+      "epoch_id": "ep_d55ac85639c34f65",
+      "items": [
+        {
+          "card": {
+            "id": 1,
+            "conversation_id": "c1",
+            "conversation_title": "甲老师",
+            "conversation_type": "direct",
+            "org_name": "示例组织",
+            "profile_id": "dingCORP_A:USER_A",
+            "primary_sender": "甲老师",
+            "senders": [
+              "甲老师",
+              "示例本人"
+            ],
+            "title": "[私聊] 甲老师：虚构联调用例，请核对示例计划",
+            "summary": "甲老师 等共发来 2 条连续消息，最新：虚构联调用例，请核对示例计划",
+            "category_code": "todo_request",
+            "is_urgent": false,
+            "draft_reply": "收到，我核对整理完成后及时发您确认。",
+            "triage_mode": "mock",
+            "status": "pending",
+            "message_count": 2,
+            "first_message_at": "2026-12-01T10:01:00+08:00",
+            "last_message_at": "2026-12-01T10:07:00+08:00",
+            "actioned_at": null,
+            "actioned_source": null,
+            "created_at": "2026-12-24T18:49:03+08:00",
+            "updated_at": "2026-12-24T18:49:03+08:00",
+            "change_seq": 8
+          },
+          "messages": [
+            {
+              "id": 1,
+              "message_id": "m1",
+              "open_message_id": "m1",
+              "card_id": 1,
+              "conversation_id": "c1",
+              "conversation_title": "甲老师",
+              "single_chat": true,
+              "org_name": "示例组织",
+              "profile_id": "dingCORP_A:USER_A",
+              "sender": "甲老师",
+              "sender_id": "s1",
+              "sender_open_dingtalk_id": "open1",
+              "send_type": "user",
+              "is_self": false,
+              "origin_kind": "other_user",
+              "create_time": "2026-12-01T10:01:00+08:00",
+              "text_content": "虚构联调用例，请核对示例计划",
+              "ingested_stamp": "20261201-101000",
+              "created_at": "2026-12-24T18:49:03+08:00",
+              "linked_reply_log_id": null,
+              "attachment_refs": []
+            },
+            {
+              "id": 7,
+              "message_id": "m7",
+              "open_message_id": "m7",
+              "card_id": 1,
+              "conversation_id": "c1",
+              "conversation_title": "甲老师",
+              "single_chat": true,
+              "org_name": "示例组织",
+              "profile_id": "dingCORP_A:USER_A",
+              "sender": "示例本人",
+              "sender_id": "SELF",
+              "sender_open_dingtalk_id": "SELF",
+              "send_type": "user",
+              "is_self": true,
+              "origin_kind": "self_direct",
+              "create_time": "2026-12-01T10:07:00+08:00",
+              "text_content": "示例本人消息",
+              "ingested_stamp": "20261201-101000",
+              "created_at": "2026-12-24T18:49:03+08:00",
+              "linked_reply_log_id": null,
+              "attachment_refs": []
+            }
+          ],
+          "todos": [],
+          "reply_logs": [],
+          "category_corrections": [],
+          "audit_logs": []
+        },
+        {
+          "card": {
+            "id": 2,
+            "conversation_id": "c2",
+            "conversation_title": "乙老师",
+            "conversation_type": "direct",
+            "org_name": "示例组织",
+            "profile_id": "dingCORP_A:USER_A",
+            "primary_sender": "乙老师",
+            "senders": [
+              "乙老师"
+            ],
+            "title": "[私聊] 乙老师：虚构联调用例，请核对示例计划",
+            "summary": "乙老师 发送：虚构联调用例，请核对示例计划",
+            "category_code": "todo_request",
+            "is_urgent": false,
+            "draft_reply": "收到，我核对整理完成后及时发您确认。",
+            "triage_mode": "mock",
+            "status": "pending",
+            "message_count": 1,
+            "first_message_at": "2026-12-01T10:02:00+08:00",
+            "last_message_at": "2026-12-01T10:02:00+08:00",
+            "actioned_at": null,
+            "actioned_source": null,
+            "created_at": "2026-12-24T18:49:03+08:00",
+            "updated_at": "2026-12-24T18:49:03+08:00",
+            "change_seq": 9
+          },
+          "messages": [
+            {
+              "id": 2,
+              "message_id": "m2",
+              "open_message_id": "m2",
+              "card_id": 2,
+              "conversation_id": "c2",
+              "conversation_title": "乙老师",
+              "single_chat": true,
+              "org_name": "示例组织",
+              "profile_id": "dingCORP_A:USER_A",
+              "sender": "乙老师",
+              "sender_id": "s2",
+              "sender_open_dingtalk_id": "open2",
+              "send_type": "user",
+              "is_self": false,
+              "origin_kind": "other_user",
+              "create_time": "2026-12-01T10:02:00+08:00",
+              "text_content": "虚构联调用例，请核对示例计划",
+              "ingested_stamp": "20261201-101000",
+              "created_at": "2026-12-24T18:49:03+08:00",
+              "linked_reply_log_id": null,
+              "attachment_refs": []
+            }
+          ],
+          "todos": [],
+          "reply_logs": [],
+          "category_corrections": [],
+          "audit_logs": []
+        },
+        {
+          "card": {
+            "id": 3,
+            "conversation_id": "c3",
+            "conversation_title": "丙老师",
+            "conversation_type": "direct",
+            "org_name": "示例组织",
+            "profile_id": "dingCORP_A:USER_A",
+            "primary_sender": "丙老师",
+            "senders": [
+              "丙老师"
+            ],
+            "title": "[私聊] 丙老师：虚构联调用例，请核对示例计划",
+            "summary": "丙老师 发送：虚构联调用例，请核对示例计划",
+            "category_code": "todo_request",
+            "is_urgent": false,
+            "draft_reply": "收到，我核对整理完成后及时发您确认。",
+            "triage_mode": "mock",
+            "status": "pending",
+            "message_count": 1,
+            "first_message_at": "2026-12-01T10:03:00+08:00",
+            "last_message_at": "2026-12-01T10:03:00+08:00",
+            "actioned_at": null,
+            "actioned_source": null,
+            "created_at": "2026-12-24T18:49:03+08:00",
+            "updated_at": "2026-12-24T18:49:03+08:00",
+            "change_seq": 10
+          },
+          "messages": [
+            {
+              "id": 3,
+              "message_id": "m3",
+              "open_message_id": "m3",
+              "card_id": 3,
+              "conversation_id": "c3",
+              "conversation_title": "丙老师",
+              "single_chat": true,
+              "org_name": "示例组织",
+              "profile_id": "dingCORP_A:USER_A",
+              "sender": "丙老师",
+              "sender_id": "s3",
+              "sender_open_dingtalk_id": "open3",
+              "send_type": "user",
+              "is_self": false,
+              "origin_kind": "other_user",
+              "create_time": "2026-12-01T10:03:00+08:00",
+              "text_content": "虚构联调用例，请核对示例计划",
+              "ingested_stamp": "20261201-101000",
+              "created_at": "2026-12-24T18:49:03+08:00",
+              "linked_reply_log_id": null,
+              "attachment_refs": []
+            }
+          ],
+          "todos": [],
+          "reply_logs": [],
+          "category_corrections": [],
+          "audit_logs": []
+        },
+        {
+          "card": {
+            "id": 4,
+            "conversation_id": "c4",
+            "conversation_title": "OA审批助手",
+            "conversation_type": "direct",
+            "org_name": "示例组织",
+            "profile_id": "dingCORP_A:USER_A",
+            "primary_sender": "OA审批助手",
+            "senders": [
+              "OA审批助手"
+            ],
+            "title": "[私聊] OA审批助手：虚构联调用例，请核对示例计划",
+            "summary": "OA审批助手 发送：虚构联调用例，请核对示例计划",
+            "category_code": "todo_request",
+            "is_urgent": false,
+            "draft_reply": "收到，我核对整理完成后及时发您确认。",
+            "triage_mode": "mock",
+            "status": "pending",
+            "message_count": 1,
+            "first_message_at": "2026-12-01T10:04:00+08:00",
+            "last_message_at": "2026-12-01T10:04:00+08:00",
+            "actioned_at": null,
+            "actioned_source": null,
+            "created_at": "2026-12-24T18:49:03+08:00",
+            "updated_at": "2026-12-24T18:49:03+08:00",
+            "change_seq": 11
+          },
+          "messages": [
+            {
+              "id": 4,
+              "message_id": "m4",
+              "open_message_id": "m4",
+              "card_id": 4,
+              "conversation_id": "c4",
+              "conversation_title": "OA审批助手",
+              "single_chat": true,
+              "org_name": "示例组织",
+              "profile_id": "dingCORP_A:USER_A",
+              "sender": "OA审批助手",
+              "sender_id": "s4",
+              "sender_open_dingtalk_id": "open4",
+              "send_type": "user",
+              "is_self": false,
+              "origin_kind": "other_user",
+              "create_time": "2026-12-01T10:04:00+08:00",
+              "text_content": "虚构联调用例，请核对示例计划",
+              "ingested_stamp": "20261201-101000",
+              "created_at": "2026-12-24T18:49:03+08:00",
+              "linked_reply_log_id": null,
+              "attachment_refs": []
+            }
+          ],
+          "todos": [],
+          "reply_logs": [],
+          "category_corrections": [],
+          "audit_logs": []
+        },
+        {
+          "card": {
+            "id": 5,
+            "conversation_id": "c5",
+            "conversation_title": "丁老师",
+            "conversation_type": "direct",
+            "org_name": "示例组织",
+            "profile_id": "dingCORP_A:USER_A",
+            "primary_sender": "丁老师",
+            "senders": [
+              "丁老师"
+            ],
+            "title": "[私聊] 丁老师：虚构联调用例，请核对示例计划",
+            "summary": "丁老师 发送：虚构联调用例，请核对示例计划",
+            "category_code": "todo_request",
+            "is_urgent": false,
+            "draft_reply": "收到，我核对整理完成后及时发您确认。",
+            "triage_mode": "mock",
+            "status": "pending",
+            "message_count": 1,
+            "first_message_at": "2026-12-01T10:05:00+08:00",
+            "last_message_at": "2026-12-01T10:05:00+08:00",
+            "actioned_at": null,
+            "actioned_source": null,
+            "created_at": "2026-12-24T18:49:03+08:00",
+            "updated_at": "2026-12-24T18:49:03+08:00",
+            "change_seq": 12
+          },
+          "messages": [
+            {
+              "id": 5,
+              "message_id": "m5",
+              "open_message_id": "m5",
+              "card_id": 5,
+              "conversation_id": "c5",
+              "conversation_title": "丁老师",
+              "single_chat": true,
+              "org_name": "示例组织",
+              "profile_id": "dingCORP_A:USER_A",
+              "sender": "丁老师",
+              "sender_id": "s5",
+              "sender_open_dingtalk_id": "open5",
+              "send_type": "user",
+              "is_self": false,
+              "origin_kind": "other_user",
+              "create_time": "2026-12-01T10:05:00+08:00",
+              "text_content": "虚构联调用例，请核对示例计划",
+              "ingested_stamp": "20261201-101000",
+              "created_at": "2026-12-24T18:49:03+08:00",
+              "linked_reply_log_id": null,
+              "attachment_refs": []
+            }
+          ],
+          "todos": [],
+          "reply_logs": [],
+          "category_corrections": [],
+          "audit_logs": []
+        },
+        {
+          "card": {
+            "id": 6,
+            "conversation_id": "c6",
+            "conversation_title": "示例教研组",
+            "conversation_type": "group",
+            "org_name": "示例组织",
+            "profile_id": "dingCORP_A:USER_A",
+            "primary_sender": "戊老师",
+            "senders": [
+              "戊老师"
+            ],
+            "title": "[群聊] 示例教研组：虚构联调用例，请核对示例计划",
+            "summary": "戊老师 发送：虚构联调用例，请核对示例计划",
+            "category_code": "todo_request",
+            "is_urgent": false,
+            "draft_reply": "收到，我核对整理完成后及时发您确认。",
+            "triage_mode": "mock",
+            "status": "pending",
+            "message_count": 1,
+            "first_message_at": "2026-12-01T10:06:00+08:00",
+            "last_message_at": "2026-12-01T10:06:00+08:00",
+            "actioned_at": null,
+            "actioned_source": null,
+            "created_at": "2026-12-24T18:49:03+08:00",
+            "updated_at": "2026-12-24T18:49:03+08:00",
+            "change_seq": 13
+          },
+          "messages": [
+            {
+              "id": 6,
+              "message_id": "m6",
+              "open_message_id": "m6",
+              "card_id": 6,
+              "conversation_id": "c6",
+              "conversation_title": "示例教研组",
+              "single_chat": false,
+              "org_name": "示例组织",
+              "profile_id": "dingCORP_A:USER_A",
+              "sender": "戊老师",
+              "sender_id": "s6",
+              "sender_open_dingtalk_id": "open6",
+              "send_type": "user",
+              "is_self": false,
+              "origin_kind": "other_user",
+              "create_time": "2026-12-01T10:06:00+08:00",
+              "text_content": "虚构联调用例，请核对示例计划",
+              "ingested_stamp": "20261201-101000",
+              "created_at": "2026-12-24T18:49:03+08:00",
+              "linked_reply_log_id": null,
+              "attachment_refs": []
+            }
+          ],
+          "todos": [],
+          "reply_logs": [],
+          "category_corrections": [],
+          "audit_logs": []
+        }
+      ]
+    }
+  ],
+  "preflight_reply": [
+    200,
+    {
+      "profile_id": "dingCORP_A:USER_A",
+      "org_name": "示例组织",
+      "conversation_id": "c1",
+      "conversation_type": "direct",
+      "conversation_title": "甲老师",
+      "status": "pending",
+      "message_count": 2,
+      "api_version": "1",
+      "ok": true,
+      "card_id": 1,
+      "epoch_id": "ep_d55ac85639c34f65",
+      "updated_at": "2026-12-24T18:49:03+08:00",
+      "message_ids": [
+        "m1",
+        "m7"
+      ],
+      "can_ignore": true,
+      "can_todo": true,
+      "can_reply": true,
+      "reply_target": {
+        "type": "dm",
+        "name": "甲老师",
+        "message_id": "m1"
+      },
+      "reply_block_reason": null,
+      "block_reason": null,
+      "version": "71e1703eaa492344caed8de696ec2a2306bd875730e0e1dc9b69c3e3f7a0cc60"
+    }
+  ],
+  "reply": [
+    200,
+    {
+      "api_version": "1",
+      "ok": true,
+      "action": "reply",
+      "card_id": 1,
+      "status": "replied",
+      "operation_state": "succeeded",
+      "reply_attempt_id": "ra_a5a938d9e3a746eb93678388",
+      "idempotent_replay": false
+    }
+  ],
+  "reply_lookup": [
+    200,
+    {
+      "api_version": "1",
+      "ok": true,
+      "action": "reply",
+      "card_id": 1,
+      "status": "replied",
+      "operation_state": "succeeded",
+      "reply_attempt_id": "ra_a5a938d9e3a746eb93678388",
+      "idempotent_replay": true
+    }
+  ],
+  "reply_replay": [
+    200,
+    {
+      "api_version": "1",
+      "ok": true,
+      "action": "reply",
+      "card_id": 1,
+      "status": "replied",
+      "operation_state": "succeeded",
+      "reply_attempt_id": "ra_a5a938d9e3a746eb93678388",
+      "idempotent_replay": true
+    }
+  ],
+  "preflight_todo": [
+    200,
+    {
+      "profile_id": "dingCORP_A:USER_A",
+      "org_name": "示例组织",
+      "conversation_id": "c2",
+      "conversation_type": "direct",
+      "conversation_title": "乙老师",
+      "status": "pending",
+      "message_count": 1,
+      "api_version": "1",
+      "ok": true,
+      "card_id": 2,
+      "epoch_id": "ep_d55ac85639c34f65",
+      "updated_at": "2026-12-24T18:49:03+08:00",
+      "message_ids": [
+        "m2"
+      ],
+      "can_ignore": true,
+      "can_todo": true,
+      "can_reply": true,
+      "reply_target": {
+        "type": "dm",
+        "name": "乙老师",
+        "message_id": "m2"
+      },
+      "reply_block_reason": null,
+      "block_reason": null,
+      "version": "61e168fbb24411ccd01a01d27f699d9aad0af1529d9853dfc28b332784e9dfd0"
+    }
+  ],
+  "todo": [
+    200,
+    {
+      "api_version": "1",
+      "ok": true,
+      "action": "todo",
+      "card_id": 2,
+      "status": "todo",
+      "operation_state": "succeeded",
+      "todo_id": 1,
+      "deduplicated": false,
+      "idempotent_replay": false
+    }
+  ],
+  "todo_lookup": [
+    200,
+    {
+      "api_version": "1",
+      "ok": true,
+      "action": "todo",
+      "card_id": 2,
+      "status": "todo",
+      "operation_state": "succeeded",
+      "todo_id": 1,
+      "deduplicated": false,
+      "idempotent_replay": true
+    }
+  ],
+  "todo_replay": [
+    200,
+    {
+      "api_version": "1",
+      "ok": true,
+      "action": "todo",
+      "card_id": 2,
+      "status": "todo",
+      "operation_state": "succeeded",
+      "todo_id": 1,
+      "deduplicated": false,
+      "idempotent_replay": true
+    }
+  ],
+  "preflight_ignore": [
+    200,
+    {
+      "profile_id": "dingCORP_A:USER_A",
+      "org_name": "示例组织",
+      "conversation_id": "c3",
+      "conversation_type": "direct",
+      "conversation_title": "丙老师",
+      "status": "pending",
+      "message_count": 1,
+      "api_version": "1",
+      "ok": true,
+      "card_id": 3,
+      "epoch_id": "ep_d55ac85639c34f65",
+      "updated_at": "2026-12-24T18:49:03+08:00",
+      "message_ids": [
+        "m3"
+      ],
+      "can_ignore": true,
+      "can_todo": true,
+      "can_reply": true,
+      "reply_target": {
+        "type": "dm",
+        "name": "丙老师",
+        "message_id": "m3"
+      },
+      "reply_block_reason": null,
+      "block_reason": null,
+      "version": "ccefb02d9f5b67078938b247ea58417d70ba1c6558ae2686fa9596fe6aeefdc0"
+    }
+  ],
+  "ignore": [
+    200,
+    {
+      "api_version": "1",
+      "ok": true,
+      "action": "ignore",
+      "card_id": 3,
+      "status": "ignored",
+      "operation_state": "succeeded",
+      "idempotent_replay": false
+    }
+  ],
+  "ignore_lookup": [
+    200,
+    {
+      "api_version": "1",
+      "ok": true,
+      "action": "ignore",
+      "card_id": 3,
+      "status": "ignored",
+      "operation_state": "succeeded",
+      "idempotent_replay": true
+    }
+  ],
+  "ignore_replay": [
+    200,
+    {
+      "api_version": "1",
+      "ok": true,
+      "action": "ignore",
+      "card_id": 3,
+      "status": "ignored",
+      "operation_state": "succeeded",
+      "idempotent_replay": true
+    }
+  ],
+  "key_conflict": [
+    409,
+    {
+      "api_version": "1",
+      "ok": false,
+      "error": {
+        "code": "IDEMPOTENCY_CONFLICT",
+        "message": "IDEMPOTENCY_CONFLICT"
+      }
+    }
+  ],
+  "not_pending": [
+    409,
+    {
+      "api_version": "1",
+      "ok": false,
+      "error": {
+        "code": "NOT_PENDING",
+        "message": "NOT_PENDING"
+      }
+    }
+  ],
+  "oa": [
+    200,
+    {
+      "profile_id": "dingCORP_A:USER_A",
+      "org_name": "示例组织",
+      "conversation_id": "c4",
+      "conversation_type": "direct",
+      "conversation_title": "OA审批助手",
+      "status": "pending",
+      "message_count": 1,
+      "api_version": "1",
+      "ok": true,
+      "card_id": 4,
+      "epoch_id": "ep_d55ac85639c34f65",
+      "updated_at": "2026-12-24T18:49:03+08:00",
+      "message_ids": [
+        "m4"
+      ],
+      "can_ignore": true,
+      "can_todo": true,
+      "can_reply": false,
+      "reply_target": null,
+      "reply_block_reason": "SYSTEM_TARGET",
+      "block_reason": null,
+      "version": "2dca424fac17a67ad47378ad0ca4041418a5f3f49826954dfd597cdf593d80fc"
+    }
+  ],
+  "blocked": [
+    409,
+    {
+      "api_version": "1",
+      "ok": false,
+      "error": {
+        "code": "REPLY_BLOCKED",
+        "message": "REPLY_BLOCKED"
+      }
+    }
+  ],
+  "before_change": [
+    200,
+    {
+      "profile_id": "dingCORP_A:USER_A",
+      "org_name": "示例组织",
+      "conversation_id": "c5",
+      "conversation_type": "direct",
+      "conversation_title": "丁老师",
+      "status": "pending",
+      "message_count": 1,
+      "api_version": "1",
+      "ok": true,
+      "card_id": 5,
+      "epoch_id": "ep_d55ac85639c34f65",
+      "updated_at": "2026-12-24T18:49:03+08:00",
+      "message_ids": [
+        "m5"
+      ],
+      "can_ignore": true,
+      "can_todo": true,
+      "can_reply": true,
+      "reply_target": {
+        "type": "dm",
+        "name": "丁老师",
+        "message_id": "m5"
+      },
+      "reply_block_reason": null,
+      "block_reason": null,
+      "version": "71085b38ad74910691b71925da487e0dbc6464f4a100460e6b248b33252f5bea"
+    }
+  ],
+  "stale": [
+    409,
+    {
+      "api_version": "1",
+      "ok": false,
+      "error": {
+        "code": "CARD_CHANGED",
+        "message": "CARD_CHANGED"
+      }
+    }
+  ],
+  "group": [
+    200,
+    {
+      "profile_id": "dingCORP_A:USER_A",
+      "org_name": "示例组织",
+      "conversation_id": "c6",
+      "conversation_type": "group",
+      "conversation_title": "示例教研组",
+      "status": "pending",
+      "message_count": 1,
+      "api_version": "1",
+      "ok": true,
+      "card_id": 6,
+      "epoch_id": "ep_d55ac85639c34f65",
+      "updated_at": "2026-12-24T18:49:03+08:00",
+      "message_ids": [
+        "m6"
+      ],
+      "can_ignore": true,
+      "can_todo": true,
+      "can_reply": true,
+      "reply_target": {
+        "type": "group",
+        "name": "示例教研组",
+        "message_id": "m6"
+      },
+      "reply_block_reason": null,
+      "block_reason": null,
+      "version": "970442d2a38695a8a4c3d1b8623605565f7a2634f86dbe009503269416327b05"
+    }
+  ],
+  "unknown": [
+    202,
+    {
+      "api_version": "1",
+      "ok": false,
+      "action": "reply",
+      "card_id": 6,
+      "status": "pending",
+      "operation_state": "unknown",
+      "reply_attempt_id": "ra_e3462548751a42a78906dcef",
+      "idempotent_replay": false
+    }
+  ],
+  "unknown_lookup": [
+    202,
+    {
+      "api_version": "1",
+      "ok": false,
+      "action": "reply",
+      "card_id": 6,
+      "status": "pending",
+      "operation_state": "unknown",
+      "reply_attempt_id": "ra_e3462548751a42a78906dcef",
+      "idempotent_replay": true
+    }
+  ],
+  "unknown_block": [
+    409,
+    {
+      "api_version": "1",
+      "ok": false,
+      "error": {
+        "code": "DECISION_PENDING",
+        "message": "DECISION_PENDING"
+      }
+    }
+  ],
+  "wrong_scope": [
+    403,
+    {
+      "api_version": "1",
+      "ok": false,
+      "error": {
+        "code": "INSUFFICIENT_SCOPE",
+        "message": "INSUFFICIENT_SCOPE"
+      }
+    }
+  ],
+  "cross_client": [
+    404,
+    {
+      "api_version": "1",
+      "ok": false,
+      "error": {
+        "code": "OPERATION_NOT_FOUND",
+        "message": "OPERATION_NOT_FOUND"
+      }
+    }
+  ]
+}

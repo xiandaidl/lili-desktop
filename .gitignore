@@ -1,0 +1,63 @@
+# Build and editor output
+target/
+out/
+dist/
+*.pdb
+*.log
+.vs/
+.idea/
+
+# Local configuration, keys and credentials
+.env
+.env.*
+!.env.example
+*.local.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials*.json
+secrets/
+
+# User records, caches and backups
+*.db
+*.db-*
+*.sqlite*
+/data/
+/runtime/
+/backups/
+/exports/
+/journal/
+/local/
+/upstream/
+/美术资源/
+/原型截图/
+
+# Keep root-level planning notes and mockups local
+/*.md
+!/README.md
+!/CONTRIBUTING.md
+!/CHANGELOG.md
+!/LICENSE.md
+!/THIRD_PARTY_NOTICES.md
+/*.html
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/docs/*
+!/docs/版本/
+/docs/版本/*
+!/docs/版本/狸狸通讯社-[0-9]*.[0-9]*.[0-9]*.md
+# Earlier guides are retained locally only.
+/docs/版本/狸狸通讯社-0.3[789].*.md
+/docs/版本/狸狸通讯社-0.4[01].*.md
+/docs/版本/狸狸通讯社-0.42.[01].md
+!/docs/预览/
+/docs/预览/*
+
+
+!/docs/预览/desktop/
+/docs/预览/desktop/*
+!/docs/预览/desktop/*.jpg
+/dshcache/

@@ -1,0 +1,1 @@
+{"api_version":"1","mode":"delta","epoch_id":"ep_716d5ea325d24012","after_cursor":"ep_716d5ea325d24012:20","after_seq":20,"server_max_seq":20,"server_time":"2026-12-23T21:06:16+08:00","has_more":false,"next_seq":20,"next_cursor":"ep_716d5ea325d24012:20","events":[]}

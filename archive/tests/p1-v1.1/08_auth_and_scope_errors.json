@@ -1,0 +1,54 @@
+{
+  "token_expired_http_401": {
+    "api_version": "1",
+    "error": {
+      "code": "TOKEN_EXPIRED",
+      "message": "桌面客户端凭据已过期，请重新签发",
+      "retryable": false,
+      "retry_after_seconds": null
+    }
+  },
+  "token_revoked_http_401": {
+    "api_version": "1",
+    "error": {
+      "code": "TOKEN_REVOKED",
+      "message": "桌面客户端凭据已撤销，请重新签发",
+      "retryable": false,
+      "retry_after_seconds": null
+    }
+  },
+  "insufficient_scope_archive_calling_reply_http_403": {
+    "api_version": "1",
+    "error": {
+      "code": "INSUFFICIENT_SCOPE",
+      "message": "当前凭据缺少所需权限: workbench:decide",
+      "retryable": false,
+      "retry_after_seconds": null
+    }
+  },
+  "rate_limited_http_429": {
+    "api_version": "1",
+    "error": {
+      "code": "RATE_LIMITED",
+      "message": "请求频率超过限制，请稍后重试",
+      "retryable": true,
+      "retry_after_seconds": 12
+    }
+  },
+  "google_oauth_expired_http_503_p2a_preview": {
+    "api_version": "1",
+    "sync_ok": false,
+    "open_count_total": null,
+    "open_count_known": false,
+    "error": {
+      "code": "GOOGLE_AUTH_EXPIRED",
+      "message": "云端 Google OAuth 授权失效 (invalid_grant)，需管理员在服务端重新完成授权。",
+      "retryable": false,
+      "retry_after_seconds": null,
+      "upstream_status": 400
+    },
+    "affected_todo_ids": [
+      501
+    ]
+  }
+}

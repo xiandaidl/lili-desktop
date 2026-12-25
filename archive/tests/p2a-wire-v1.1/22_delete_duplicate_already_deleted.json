@@ -1,0 +1,1 @@
+{"api_version":"1","ok":true,"operation_id":"op-wire-del-2","operation_state":"succeeded","idempotent_replay":false,"server_accepted":true,"google_synced":true,"tasklist_id":"list_work_01","google_task_id":"gtask_w_01","is_deleted":true,"already_deleted":true,"deleted_at":"2026-12-23T10:04:45+08:00"}

@@ -1,0 +1,67 @@
+{
+  "canvas": [
+    1536,
+    1024
+  ],
+  "origin": "top-left",
+  "unit": "px",
+  "order": [
+    "TL",
+    "TR",
+    "BR",
+    "BL"
+  ],
+  "layers": [
+    "tasks-base.png",
+    "approval-base.png",
+    "tasks-title.png",
+    "approval-title.png"
+  ],
+  "tasks": {
+    "safeQuad": [
+      [
+        1128,
+        265
+      ],
+      [
+        1498,
+        167
+      ],
+      [
+        1498,
+        656
+      ],
+      [
+        1196,
+        596
+      ]
+    ]
+  },
+  "approval": {
+    "safeQuad": [
+      [
+        99,
+        846
+      ],
+      [
+        893,
+        984
+      ],
+      [
+        889,
+        1014
+      ],
+      [
+        85,
+        876
+      ]
+    ],
+    "pendingDot": {
+      "center": [
+        563,
+        781
+      ],
+      "radius": 10
+    }
+  }
+}

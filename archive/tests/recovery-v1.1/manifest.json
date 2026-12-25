@@ -1,0 +1,349 @@
+{
+  "format": "shanhe-p1-recovery-v1.1",
+  "generated_from": "FastAPI TestClient raw response.content (unmodified, no hand-edited epoch or cursor)",
+  "old_epoch_id": "ep_f545b8ca4d4946a9",
+  "new_epoch_id": "ep_a64f731bf2b149a9",
+  "old_cursor_before_rotation": "ep_f545b8ca4d4946a9:12",
+  "post_rotate_resume_cursor": "ep_a64f731bf2b149a9:13",
+  "final_cursor": "ep_a64f731bf2b149a9:17",
+  "final_seq": 17,
+  "stable_identifiers": {
+    "message_ids_pre_rotate": [
+      "msg_rec_001",
+      "msg_rec_002",
+      "msg_rec_003",
+      "msg_rec_004"
+    ],
+    "message_ids_post_rotate_snapshot": [
+      "msg_rec_001",
+      "msg_rec_002",
+      "msg_rec_003",
+      "msg_rec_004"
+    ],
+    "message_ids_added_in_new_epoch_delta": [
+      "msg_rec_005"
+    ],
+    "message_ids_final": [
+      "msg_rec_001",
+      "msg_rec_002",
+      "msg_rec_003",
+      "msg_rec_004",
+      "msg_rec_005"
+    ],
+    "conversation_ids": [
+      "cidREC_DM_01",
+      "cidREC_DM_02",
+      "cidREC_DM_03",
+      "cidREC_GRP_01"
+    ],
+    "google_task_ids": [
+      "mock-gtask-1"
+    ],
+    "sent_reply_open_task_ids": [
+      "MOCK_TASK_1"
+    ]
+  },
+  "replay_order": [
+    {
+      "step": 1,
+      "phase": "pre_rotate",
+      "file": "01_pre_rotate_snapshot_page1.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/snapshot",
+        "query": {
+          "limit": 2
+        }
+      },
+      "http_status": 200,
+      "expected_counts": {
+        "cards": 2,
+        "messages": 3,
+        "todos": 1,
+        "reply_logs": 1,
+        "category_corrections": 0,
+        "audit_logs": 2,
+        "distinct_attachment_refs": 2,
+        "cards_by_status": {
+          "pending": 1,
+          "ignored": 0,
+          "todo": 0,
+          "replied": 1
+        }
+      }
+    },
+    {
+      "step": 2,
+      "phase": "pre_rotate",
+      "file": "02_pre_rotate_snapshot_page2.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/snapshot",
+        "query": {
+          "cursor": "eyJzbmFwc2hvdF9pZCI6InNuYXBfYzRiZmYzMGIwMzU2NGNlNCIsImVwb2NoX2lkIjoiZXBfZjU0NWI4Y2E0ZDQ5NDZhOSIsImFmdGVyX2NhcmRfaWQiOjJ9",
+          "limit": 2
+        }
+      },
+      "http_status": 200,
+      "expected_counts": {
+        "cards": 3,
+        "messages": 4,
+        "todos": 1,
+        "reply_logs": 1,
+        "category_corrections": 0,
+        "audit_logs": 2,
+        "distinct_attachment_refs": 2,
+        "cards_by_status": {
+          "pending": 1,
+          "ignored": 1,
+          "todo": 0,
+          "replied": 1
+        }
+      }
+    },
+    {
+      "step": 3,
+      "phase": "rotation_detected",
+      "file": "03_error_410_epoch_changed.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/changes",
+        "query": {
+          "cursor": "ep_f545b8ca4d4946a9:12",
+          "limit": 50
+        }
+      },
+      "http_status": 410,
+      "expected_error_code": "EPOCH_CHANGED",
+      "note": "停服期间模拟旧版更新了 card 2 状态并离线执行 rotate_epoch；旧游标首个请求即返回 410 EPOCH_CHANGED"
+    },
+    {
+      "step": 4,
+      "phase": "post_rotate_rebuild",
+      "file": "04_post_rotate_snapshot_page1.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/snapshot",
+        "query": {
+          "limit": 2
+        }
+      },
+      "http_status": 200,
+      "expected_counts": {
+        "cards": 2,
+        "messages": 3,
+        "todos": 1,
+        "reply_logs": 1,
+        "category_corrections": 0,
+        "audit_logs": 2,
+        "distinct_attachment_refs": 2,
+        "cards_by_status": {
+          "pending": 0,
+          "ignored": 1,
+          "todo": 0,
+          "replied": 1
+        }
+      }
+    },
+    {
+      "step": 5,
+      "phase": "post_rotate_rebuild",
+      "file": "05_post_rotate_snapshot_page2.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/snapshot",
+        "query": {
+          "cursor": "eyJzbmFwc2hvdF9pZCI6InNuYXBfYjQzZjQ0NjZhMmNlNGU4ZiIsImVwb2NoX2lkIjoiZXBfYTY0ZjczMWJmMmIxNDlhOSIsImFmdGVyX2NhcmRfaWQiOjJ9",
+          "limit": 2
+        }
+      },
+      "http_status": 200,
+      "expected_counts": {
+        "cards": 3,
+        "messages": 4,
+        "todos": 1,
+        "reply_logs": 1,
+        "category_corrections": 0,
+        "audit_logs": 2,
+        "distinct_attachment_refs": 2,
+        "cards_by_status": {
+          "pending": 0,
+          "ignored": 2,
+          "todo": 0,
+          "replied": 1
+        }
+      },
+      "note": "新世代全量快照包含所有既有稳定 message_id，且补回退期间对 card 2 的 status=ignored 变更"
+    },
+    {
+      "step": 6,
+      "phase": "post_rotate_delta",
+      "file": "06_post_rotate_delta_page1.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/changes",
+        "query": {
+          "cursor": "ep_a64f731bf2b149a9:13",
+          "limit": 50
+        }
+      },
+      "http_status": 200,
+      "expected_counts": {
+        "cards": 4,
+        "messages": 5,
+        "todos": 1,
+        "reply_logs": 1,
+        "category_corrections": 1,
+        "audit_logs": 3,
+        "distinct_attachment_refs": 2,
+        "cards_by_status": {
+          "pending": 1,
+          "ignored": 2,
+          "todo": 0,
+          "replied": 1
+        }
+      },
+      "note": "新世代新增新卡 4 (msg_rec_005，复引 FILE_REC_001) + 对 card 2 分类纠偏"
+    },
+    {
+      "step": 7,
+      "phase": "post_rotate_empty_poll",
+      "file": "07_post_rotate_delta_empty.json",
+      "request": {
+        "method": "GET",
+        "path": "/api/v1/sync/changes",
+        "query": {
+          "cursor": "ep_a64f731bf2b149a9:17",
+          "limit": 50
+        }
+      },
+      "http_status": 200,
+      "expected_counts": {
+        "cards": 4,
+        "messages": 5,
+        "todos": 1,
+        "reply_logs": 1,
+        "category_corrections": 1,
+        "audit_logs": 3,
+        "distinct_attachment_refs": 2,
+        "cards_by_status": {
+          "pending": 1,
+          "ignored": 2,
+          "todo": 0,
+          "replied": 1
+        }
+      }
+    }
+  ],
+  "final_cards_state": {
+    "1": {
+      "id": 1,
+      "conversation_id": "cidREC_GRP_01",
+      "conversation_title": "示例项目群",
+      "conversation_type": "group",
+      "org_name": "示例组织A",
+      "profile_id": "dingEXAMPLE_A:USER_SELF",
+      "primary_sender": "陈晨",
+      "senders": [
+        "陈晨",
+        "周明"
+      ],
+      "title": "[群聊] 示例项目群：周四上午确认可行。",
+      "summary": "陈晨、周明 等共发来 2 条连续消息，最新：周四上午确认可行。",
+      "category_code": "todo_request",
+      "is_urgent": false,
+      "draft_reply": "收到，我核对整理完成后及时发您确认。",
+      "triage_mode": "mock",
+      "status": "replied",
+      "message_count": 2,
+      "first_message_at": "2026-12-23T10:10:00+08:00",
+      "last_message_at": "2026-12-23T10:12:00+08:00",
+      "actioned_at": "2026-12-23T14:14:31+08:00",
+      "actioned_source": "web",
+      "created_at": "2026-12-23T14:14:31+08:00",
+      "updated_at": "2026-12-23T14:14:31+08:00",
+      "change_seq": 13
+    },
+    "2": {
+      "id": 2,
+      "conversation_id": "cidREC_DM_01",
+      "conversation_title": "陈晨",
+      "conversation_type": "direct",
+      "org_name": "示例组织A",
+      "profile_id": "dingEXAMPLE_A:USER_SELF",
+      "primary_sender": "陈晨",
+      "senders": [
+        "陈晨"
+      ],
+      "title": "[私聊] 陈晨：附件图发你核对： [图片消息](mediaId=$MEDIA_REC_001)",
+      "summary": "陈晨 发送：附件图发你核对： [图片消息](mediaId=$MEDIA_REC_001)",
+      "category_code": "file_share",
+      "is_urgent": false,
+      "draft_reply": "收到，我核对整理完成后及时发您确认。",
+      "triage_mode": "mock",
+      "status": "ignored",
+      "message_count": 1,
+      "first_message_at": "2026-12-23T10:25:00+08:00",
+      "last_message_at": "2026-12-23T10:25:00+08:00",
+      "actioned_at": "2026-12-23T14:14:31+08:00",
+      "actioned_source": "legacy_rollback_window",
+      "created_at": "2026-12-23T14:14:31+08:00",
+      "updated_at": "2026-12-23T14:14:31+08:00",
+      "change_seq": 16
+    },
+    "3": {
+      "id": 3,
+      "conversation_id": "cidREC_DM_02",
+      "conversation_title": "林川备忘私聊",
+      "conversation_type": "direct",
+      "org_name": "示例组织A",
+      "profile_id": "dingEXAMPLE_A:USER_SELF",
+      "primary_sender": "林川",
+      "senders": [
+        "林川"
+      ],
+      "title": "[本人发出] 林川备忘私聊（1 条）",
+      "summary": "本人发出：备份恢复前先做一次基线记录。",
+      "category_code": "self_sent",
+      "is_urgent": false,
+      "draft_reply": "",
+      "triage_mode": "self_auto",
+      "status": "ignored",
+      "message_count": 1,
+      "first_message_at": "2026-12-23T10:35:00+08:00",
+      "last_message_at": "2026-12-23T10:35:00+08:00",
+      "actioned_at": "2026-12-23T14:14:31+08:00",
+      "actioned_source": "auto_self_sent",
+      "created_at": "2026-12-23T14:14:31+08:00",
+      "updated_at": "2026-12-23T14:14:31+08:00",
+      "change_seq": 13
+    },
+    "4": {
+      "id": 4,
+      "conversation_id": "cidREC_DM_03",
+      "conversation_title": "赵宁",
+      "conversation_type": "direct",
+      "org_name": "示例组织A",
+      "profile_id": "dingEXAMPLE_A:USER_SELF",
+      "primary_sender": "赵宁",
+      "senders": [
+        "赵宁"
+      ],
+      "title": "[私聊] 赵宁：恢复后新消息测试，附同一文件引用：[文件] 演练计划.pdf fileId: FIL…",
+      "summary": "赵宁 发送：恢复后新消息测试，附同一文件引用：[文件] 演练计划.pdf fileId: FILE_REC_001",
+      "category_code": "chitchat_other",
+      "is_urgent": false,
+      "draft_reply": "",
+      "triage_mode": "mock",
+      "status": "pending",
+      "message_count": 1,
+      "first_message_at": "2026-12-23T11:25:00+08:00",
+      "last_message_at": "2026-12-23T11:25:00+08:00",
+      "actioned_at": null,
+      "actioned_source": null,
+      "created_at": "2026-12-23T14:14:31+08:00",
+      "updated_at": "2026-12-23T14:14:31+08:00",
+      "change_seq": 15
+    }
+  }
+}

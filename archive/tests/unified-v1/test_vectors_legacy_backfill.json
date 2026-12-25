@@ -1,0 +1,93 @@
+{
+  "algorithm_version": "v1",
+  "separator_hex": "0x1f",
+  "prefix": "ra_leg_",
+  "vectors": [
+    {
+      "name": "vec1_sent_normal",
+      "input": {
+        "profile_id": "dingDEMO_A:USER_SELF",
+        "target_type": "group",
+        "target_ref": "cidDEMO_GRP_01",
+        "status": "sent",
+        "open_task_id": "BIZ_DEMO_1001",
+        "send_status": "SUCCESS",
+        "source": "web",
+        "actor": "web_owner_demo",
+        "created_at": "2026-12-23T09:10:00+08:00",
+        "content": "收到，周二前反馈。"
+      },
+      "normalized_created_at": "2026-12-23T09:10:00+08:00",
+      "expected_reply_attempt_id": "ra_leg_830781926fd082478170ff95"
+    },
+    {
+      "name": "vec2_failed_empty_open_task_id",
+      "input": {
+        "profile_id": "dingDEMO_B:USER_SELF",
+        "target_type": "group",
+        "target_ref": "cidDEMO_GRP_02",
+        "status": "failed",
+        "open_task_id": null,
+        "send_status": "TIMEOUT",
+        "source": "web",
+        "actor": "web_owner_demo",
+        "created_at": "2026-12-23T10:05:00+08:00",
+        "content": "稍后核对附件。"
+      },
+      "normalized_created_at": "2026-12-23T10:05:00+08:00",
+      "expected_reply_attempt_id": "ra_leg_dd9276cafc6a4f60863fa744"
+    },
+    {
+      "name": "vec3_null_source_and_utc_z_multiline_unicode",
+      "input": {
+        "profile_id": "dingDEMO_A:USER_SELF",
+        "target_type": "dm",
+        "target_ref": "赵宁",
+        "status": "failed",
+        "open_task_id": "",
+        "send_status": "FAILED",
+        "source": "",
+        "actor": "desktop_interactive_01",
+        "created_at": "2026-12-23T02:30:00Z",
+        "content": "第一行：请核对。\n第二行：含空格  与 Emoji ✅"
+      },
+      "normalized_created_at": "2026-12-23T10:30:00+08:00",
+      "expected_reply_attempt_id": "ra_leg_faaf42eb5fca9389f62aac21"
+    },
+    {
+      "name": "vec4_naive_datetime_and_all_null_optionals",
+      "input": {
+        "profile_id": null,
+        "target_type": "dm",
+        "target_ref": "陈晨",
+        "status": "failed",
+        "open_task_id": null,
+        "send_status": null,
+        "source": null,
+        "actor": null,
+        "created_at": "2026-12-23 11:20:05",
+        "content": "缺少 profile_id 提前拦截"
+      },
+      "normalized_created_at": "2026-12-23T11:20:05+08:00",
+      "expected_reply_attempt_id": "ra_leg_95f252225b41d9ee8e2d8ba7"
+    },
+    {
+      "name": "vec5_same_second_collision_second_row",
+      "input": {
+        "profile_id": "dingDEMO_B:USER_SELF",
+        "target_type": "group",
+        "target_ref": "cidDEMO_GRP_02",
+        "status": "failed",
+        "open_task_id": null,
+        "send_status": "TIMEOUT",
+        "source": "web",
+        "actor": "web_owner_demo",
+        "created_at": "2026-12-23T10:05:00+08:00",
+        "content": "稍后核对附件。"
+      },
+      "normalized_created_at": "2026-12-23T10:05:00+08:00",
+      "collision_occurrence": 2,
+      "expected_reply_attempt_id": "ra_leg_dd9276cafc6a4f60863fa744_2"
+    }
+  ]
+}
